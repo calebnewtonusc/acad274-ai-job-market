@@ -15,15 +15,16 @@
       </nav>
     </header>
     <main>
-      <p class="kicker">Milestone 2 data</p>
+      <p class="kicker">Milestone 3 data</p>
       <h1>Three tables, nine charts</h1>
       <p class="lede">
-        Every number below is computed from our three cleaned CSVs by
-        <code>tools/build.py</code>: Ellen's 831-occupation dataset, Anthropic's
-        observed AI use by job, and the NY Fed's recent-grad outcomes by major.
-        Tables 1 and 2 use the same math as our database views, so they match
-        what <code>exposure.php</code> and <code>fields.php</code> return.
+        Tables 1 and 2 and their six charts load live from our database,
+        <code>ellenjun_aijobs</code>, through <code>exposure.php</code> and
+        <code>fields.php</code>. The observed AI use columns (Anthropic) and
+        Table 3 (NY Fed recent-grad outcomes) still come from our cleaned CSVs
+        until those two datasets are imported.
       </p>
+      <p class="sub" id="data-status">Loading data...</p>
 
       <!-- ============ TABLE 1 ============ -->
       <section class="section-head" id="t1">
@@ -366,36 +367,37 @@
         <p class="kicker">JSON feeds</p>
         <h2>php pages that output our data as JSON</h2>
         <p>
-          Built by Caleb. Each runs one SELECT on a view in
-          <code>ellenjun_aijobs</code> and returns a JSON array. They run on
-          iyaserver only, since they need the database login in a gitignored
-          <code>config.php</code>.
+          Built by Caleb. Each runs one aggregate SELECT on Ellen's
+          <code>aijobs_categorized</code> table in <code>ellenjun_aijobs</code>
+          and returns a JSON array. They run on iyaserver only, since they need
+          the database login in a gitignored <code>config.php</code>.
         </p>
       </section>
       <ul class="list">
         <li>
           <code>api/fields.php</code>: every field with jobs, employment,
-          average change, average wage and high-exposure share (view
-          <code>field_summary</code>, Table 2).
+          average change, average wage and high-exposure share (same math as
+          the <code>field_summary</code> view, Table 2), plus how many of each
+          field's jobs sit at each exposure level.
         </li>
         <li>
           <code>api/exposure.php</code>: one row per AI exposure level, Low to
-          Very high (view <code>exposure_summary</code>, Table 1).
+          Very high (same math as <code>exposure_summary</code>, Table 1).
         </li>
         <li>
           <code>api/experience.php</code>: one row per work experience level
-          (view <code>experience_summary</code>).
+          (same math as <code>experience_summary</code>).
         </li>
         <li>
           <code>api/jobs.php</code>: every occupation, or one field with
-          <code>?field=Tech</code>, or one job with <code>?code=15-1252</code>.
+          <code>?field=Tech</code>, or one job with <code>?occupation=Software developers</code>.
         </li>
       </ul>
       <p>
         <span class="need"
-          >[NEED: Ellen, run db/views.sql on ellenjun_aijobs and confirm the
-          table is named aijobs; NEED: group, pick the one iyaserver account
-          that hosts the graded site]</span
+          >[NEED: Ellen, import observed_ai_use_by_job.csv and
+          grad_outcomes_by_major.csv; NEED: group, pick the one iyaserver
+          account that hosts the graded site]</span
         >
       </p>
     </main>
@@ -405,6 +407,7 @@
       Labor Market for Recent College Graduates. Full list on the
       <a href="resources.html">Resources</a> page.
     </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script src="js/m2-data.js"></script>
     <script src="js/charts.js"></script>

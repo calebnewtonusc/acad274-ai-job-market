@@ -1,8 +1,124 @@
-// Draws the nine M2 charts from window.M2 (written by tools/build.py).
-// M3 swap: replace window.M2 with $.getJSON("api/fields.php") etc., same field names.
+// Draws the nine data-page charts.
+// M3: the data comes live from our php feeds (Week 13 pattern: $.getJSON, then a
+// loop). Tables 1 and 2 and their six charts read exposure.php and fields.php.
+// Observed AI use and the majors (Table 3) still come from window.M2 (written by
+// tools/build.py) until Ellen imports those two CSVs into ellenjun_aijobs.
+// If a feed fails, the page falls back to the M2 snapshot so nothing breaks.
 (function () {
   "use strict";
-  const D = window.M2;
+  const FEEDS = "api/"; // feeds sit next to the pages on iyaserver
+
+  // Week 13 pattern: one ajax call per feed, wait for both.
+  const start = function () {
+    const snap = window.M2;
+    if (typeof $ === "undefined") {
+      draw(snap, "jQuery did not load");
+      return;
+    }
+    $.when($.getJSON(FEEDS + "exposure.php"), $.getJSON(FEEDS + "fields.php"))
+      .done(function (exRes, fiRes) {
+        const live = merge(snap, exRes[0], fiRes[0]);
+        if (live) {
+          fillTables(live);
+          draw(live, "live");
+        } else {
+          draw(snap, "a feed sent an error");
+        }
+      })
+      .fail(function () {
+        draw(snap, "the live feeds could not be reached");
+      });
+  };
+
+  // Puts the live rows on top of the snapshot. Live numbers win; the observed-use
+  // columns and the majors stay from the snapshot until they're in the database.
+  const merge = function (snap, exposure, fields) {
+    if (!Array.isArray(exposure) || !Array.isArray(fields) || !snap) {
+      return null;
+    }
+    const D = JSON.parse(JSON.stringify(snap));
+    const oldEx = {};
+    snap.exposure.forEach(function (r) {
+      oldEx[r.AIExposure] = r;
+    });
+    const oldFi = {};
+    snap.fields.forEach(function (r) {
+      oldFi[r.Category] = r;
+    });
+    D.exposure = exposure.map(function (r) {
+      const o = oldEx[r.AIExposure] || {};
+      r.ObservedJobs = o.ObservedJobs;
+      r.AvgObservedUse = o.AvgObservedUse;
+      return r;
+    });
+    D.fields = fields.map(function (r) {
+      const o = oldFi[r.Category] || {};
+      r.ObservedJobs = o.ObservedJobs;
+      r.AvgObservedUse = o.AvgObservedUse;
+      r.Mix = {
+        Low: r.Low,
+        Moderate: r.Moderate,
+        High: r.High,
+        "Very high": r.VeryHigh,
+      };
+      return r;
+    });
+    return D;
+  };
+
+  // Rebuilds the bodies of Tables 1 and 2 from the live rows.
+  const fillTables = function (D) {
+    const thousands = function (n) {
+      return Number(n).toLocaleString("en-US", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+    };
+    const change = function (n) {
+      return (n > 0 ? "+" : "") + Number(n).toFixed(1) + "%";
+    };
+    const dollars = function (n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    };
+    const observed = function (r) {
+      if (r.AvgObservedUse === undefined || r.AvgObservedUse === null) {
+        return "n/a";
+      }
+      return (
+        Number(r.AvgObservedUse).toFixed(3) +
+        ' <span class="sub">(' + r.ObservedJobs + " jobs)</span>"
+      );
+    };
+    let rows = "";
+    for (let i = 0; i < D.exposure.length; i++) {
+      const r = D.exposure[i];
+      rows += "<tr><td>" + r.AIExposure + "</td><td>" + r.Jobs + "</td><td>" +
+        thousands(r.Employment2025) + "</td><td>" + change(r.AvgChangePct) +
+        "</td><td>" + dollars(r.AvgMedianWage) + "</td><td>" + observed(r) +
+        "</td></tr>";
+    }
+    // The tables come right after their section headings (#t1, #t2).
+    $("#t1").nextAll(".tbl").first().find("tbody").html(rows);
+    rows = "";
+    for (let i = 0; i < D.fields.length; i++) {
+      const r = D.fields[i];
+      rows += "<tr><td>" + r.Category + "</td><td>" + r.Jobs + "</td><td>" +
+        thousands(r.Employment2025) + "</td><td>" +
+        Number(r.HighExposurePct).toFixed(1) + "%</td><td>" + observed(r) +
+        "</td><td>" + change(r.AvgChangePct) + "</td><td>" +
+        dollars(r.AvgMedianWage) + "</td></tr>";
+    }
+    $("#t2").nextAll(".tbl").first().find("tbody").html(rows);
+  };
+
+  const draw = function (D, source) {
+  const status = document.getElementById("data-status");
+  if (status) {
+    status.textContent =
+      source === "live"
+        ? "Live: Tables 1 and 2 and their six charts just loaded from ellenjun_aijobs."
+        : "Showing the Milestone 2 snapshot: " + source + ".";
+  }
   if (!D || typeof Chart === "undefined") {
     document.querySelectorAll(".chart-box").forEach(function (box) {
       box.textContent =
@@ -495,4 +611,11 @@
       },
     },
   });
+  };
+
+  if (typeof $ !== "undefined") {
+    $(start);
+  } else {
+    start();
+  }
 })();
