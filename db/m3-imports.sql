@@ -23,8 +23,8 @@ CREATE TABLE observed_ai_use (
 CREATE TABLE grad_outcomes (
   Major VARCHAR(255) NOT NULL,
   Category VARCHAR(255),
-  UnemploymentRate DECIMAL(5,1),
-  UnderemploymentRate DECIMAL(5,1),
+  UnemploymentRate DECIMAL(6,3),
+  UnderemploymentRate DECIMAL(6,3),
   MedianWageEarly INT,
   MedianWageMid INT,
   GradDegreePct DECIMAL(6,3),
