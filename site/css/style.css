@@ -334,3 +334,13 @@ footer {
   margin-top: 48px;
   border-top: 1px solid var(--line);
 }
+
+/* Field explorer on data.html (M3 interactive beta). Added by Caleb, restyle freely. */
+.explorer { margin-top: 1rem; }
+.ex-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; }
+.ex-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+.ex-controls fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.8rem; }
+.ex-controls fieldset label { flex-direction: row; align-items: center; font-weight: 400; }
+.ex-controls select, .ex-controls input[type=search] { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; min-width: 12rem; }
+.ex-controls select:hover, .ex-controls input[type=search]:hover { border-color: var(--accent); }
+.ex-headline { font-size: 1.15rem; color: var(--ink); margin-top: 1rem; }

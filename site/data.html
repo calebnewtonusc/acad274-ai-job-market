@@ -295,6 +295,35 @@
         </div>
       </div>
 
+      <!-- ============ FIELD EXPLORER (interactive beta) ============ -->
+      <section class="section-head" id="explore">
+        <p class="kicker">Try it</p>
+        <h2>Explore one field: you decide what counts as exposed</h2>
+        <p>
+          Pick a field and the page asks our database for every job in it
+          (<code>jobs.php?field=</code>). Then change what counts as exposed to
+          AI, and the headline and bars update. Exposed jobs are orange. Search
+          to find your own job.
+        </p>
+      </section>
+      <div class="card explorer">
+        <div class="ex-controls">
+          <label>Field <select id="ex-field"></select></label>
+          <fieldset>
+            <legend>Counts as exposed</legend>
+            <label><input type="radio" name="ex-cut" value="Very high" /> Very high only</label>
+            <label><input type="radio" name="ex-cut" value="High" checked /> High and up</label>
+            <label><input type="radio" name="ex-cut" value="Moderate" /> Moderate and up</label>
+          </fieldset>
+          <label>Find a job <input type="search" id="ex-search" placeholder="e.g. developer" /></label>
+        </div>
+        <p class="ex-headline" id="ex-headline"></p>
+        <p class="sub" id="ex-status"></p>
+        <p class="sub" id="ex-empty"></p>
+        <div class="chart-box tall"><canvas id="ex-chart" aria-label="Projected change for the biggest jobs in the chosen field"></canvas></div>
+        <p class="sub">Shows the 15 biggest jobs in the field by 2025 employment. Projected change is 2025 to 2035, from Ellen's occupation dataset.</p>
+      </div>
+
       <!-- ============ INTERACTIVE IDEAS ============ -->
       <section class="section-head" id="interactive">
         <p class="kicker">For M3 and M4</p>
@@ -411,5 +440,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script src="js/m2-data.js"></script>
     <script src="js/charts.js"></script>
+    <script src="js/explore.js"></script>
   </body>
 </html>
