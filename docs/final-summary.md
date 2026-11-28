@@ -6,13 +6,13 @@ still open. Drafted 11/25 by Caleb, so every section is the group's to edit.
 
 ## 1. Link to final site
 
-- Site: [NEED: iyaserver URL once uploaded, e.g. https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/]
+- Site: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/ (Caleb's iyaserver space, uploaded 11/28)
 - GitHub repo: https://github.com/calebnewtonusc/acad274-ai-job-market
 - JSON feeds (php, live from the database):
-  - [NEED: base URL]/api/exposure.php: one row per AI exposure level
-  - [NEED: base URL]/api/fields.php: one row per job field, with its exposure mix
-  - [NEED: base URL]/api/experience.php: one row per work experience level
-  - [NEED: base URL]/api/jobs.php?field=Tech: every job in one field (also ?occupation=)
+  - https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/api/exposure.php: one row per AI exposure level
+  - https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/api/fields.php: one row per job field, with its exposure mix
+  - https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/api/experience.php: one row per work experience level
+  - https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/api/jobs.php?field=Tech: every job in one field (also ?occupation=)
 
 ## 2. User testing implementation notes
 
@@ -32,12 +32,12 @@ Three core assertions (the home page's three stat cards are the current candidat
 1. Real AI use is concentrated at the very top of the exposure scale. Occupations rated
    Very high average 0.241 observed use, against 0.060 one step down at High.
    Source: Anthropic Economic Index joined to Ellen's 831 occupations.
-   URL: [NEED: base URL]/data.html#t1
+   URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t1
 2. Exposed jobs aren't projected to shrink. Every exposure level averages positive
    projected growth 2025 to 2035 (Low +0.2%, Moderate +2.8%, High +3.4%, Very high
-   +2.0%). URL: [NEED: base URL]/data.html#t1
+   +2.0%). URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t1
 3. Recent CS grads are struggling more than average: 7.0% unemployment against 4.2%
-   for all majors (NY Fed). URL: [NEED: base URL]/data.html#t3
+   for all majors (NY Fed). URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t3
 
 [NEED: group decides whether these are the final three]
 
@@ -48,7 +48,7 @@ what they click or hover, what animates, timings.] URL: [NEED]
 
 ## 5. Interactive visualization summary and link
 
-Field explorer, on the data page: [NEED: base URL]/data.html#explore
+Field explorer, on the data page: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#explore
 
 - The user picks one of 21 fields from a dropdown. The page re-runs the jobs.php query
   for that field (`jobs.php?field=`) and redraws a bar chart of its 15 biggest jobs by
