@@ -1,8 +1,8 @@
 // Draws the nine data-page charts.
 // M3: the data comes live from our php feeds (Week 13 pattern: $.getJSON, then a
 // loop). Tables 1 and 2 and their six charts read exposure.php and fields.php.
-// Observed AI use and the majors (Table 3) still come from window.M2 (written by
-// tools/build.py) until Ellen imports those two CSVs into ellenjun_aijobs.
+// Table 3 reads majors.php once Ellen imports the majors CSV (db/m3-imports.sql);
+// until then it and the observed AI use columns come from window.M2 (tools/build.py).
 // If a feed fails, the page falls back to the M2 snapshot so nothing breaks.
 (function () {
   "use strict";
@@ -20,7 +20,18 @@
         const live = merge(snap, exRes[0], fiRes[0]);
         if (live) {
           fillTables(live);
-          draw(live, "live");
+          // Table 3 is a third call. If majors.php isn't live yet (the two
+          // imports haven't run), Table 3 keeps the snapshot and the rest
+          // stays live.
+          $.getJSON(FEEDS + "majors.php")
+            .done(function (rows) {
+              if (mergeMajors(live, rows)) {
+                fillMajors(live);
+              }
+            })
+            .always(function () {
+              draw(live, "live");
+            });
         } else {
           draw(snap, "a feed sent an error");
         }
@@ -64,6 +75,58 @@
       return r;
     });
     return D;
+  };
+
+  // Puts the live majors on top of the snapshot. The feed sends 73 majors plus
+  // one "Overall" row; the charts want them apart, sorted by unemployment.
+  const mergeMajors = function (D, rows) {
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return false;
+    }
+    let overall = null;
+    const majors = [];
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].Major === "Overall") {
+        overall = rows[i];
+      } else {
+        majors.push(rows[i]);
+      }
+    }
+    if (!overall || majors.length === 0) {
+      return false;
+    }
+    majors.sort(function (a, b) {
+      return b.UnemploymentRate - a.UnemploymentRate;
+    });
+    D.majors = majors;
+    D.majors_overall = overall;
+    D.majorsLive = true;
+    return true;
+  };
+
+  // Rebuilds the body of Table 3 from the live majors, same columns as the M2 table.
+  const fillMajors = function (D) {
+    const pct = function (n) {
+      return n === null || n === undefined ? "" : Number(n).toFixed(1) + "%";
+    };
+    const dollars = function (n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    };
+    let rows = "";
+    for (let i = 0; i < D.majors.length; i++) {
+      const r = D.majors[i];
+      rows += "<tr><td>" + r.Major + "</td><td>" + (r.Category || "") +
+        "</td><td>" + pct(r.UnemploymentRate) + "</td><td>" +
+        pct(r.UnderemploymentRate) + "</td><td>" + dollars(r.MedianWageEarly) +
+        "</td><td>" + dollars(r.MedianWageMid) + "</td><td>" +
+        pct(r.CategoryHighExposurePct) + "</td></tr>";
+    }
+    const o = D.majors_overall;
+    rows += "<tr><td><strong>All majors</strong></td><td></td><td>" +
+      pct(o.UnemploymentRate) + "</td><td>" + pct(o.UnderemploymentRate) +
+      "</td><td>" + dollars(o.MedianWageEarly) + "</td><td>" +
+      dollars(o.MedianWageMid) + "</td><td></td></tr>";
+    $("#t3").nextAll(".tbl").first().find("tbody").html(rows);
   };
 
   // Rebuilds the bodies of Tables 1 and 2 from the live rows.
@@ -116,7 +179,9 @@
   if (status) {
     status.textContent =
       source === "live"
-        ? "Live: Tables 1 and 2 and their six charts just loaded from ellenjun_aijobs."
+        ? (D.majorsLive
+            ? "Live: all three tables and nine charts just loaded from ellenjun_aijobs."
+            : "Live: Tables 1 and 2 and their six charts just loaded from ellenjun_aijobs. Table 3 is the Milestone 2 snapshot until the majors data is imported.")
         : "Showing the Milestone 2 snapshot: " + source + ".";
   }
   if (!D || typeof Chart === "undefined") {
