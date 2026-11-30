@@ -4,6 +4,10 @@ header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=utf-8");
 require __DIR__ . "/config.php";
 
+// iyaserver prints floats w every digit (30264.70000000000072...), so cap it
+// at the shortest exact form. Seen on the live feeds 11/28.
+ini_set("serialize_precision", "-1");
+
 // Uses query() + fetch_assoc, the same calls the tested feed.example.php uses,
 // so it doesn't depend on mysqlnd being on the server.
 function send_rows($mysql, $sql) {
