@@ -1,8 +1,8 @@
 // Draws the nine data-page charts.
 // M3: the data comes live from our php feeds (Week 13 pattern: $.getJSON, then a
 // loop). Tables 1 and 2 and their six charts read exposure.php and fields.php.
-// Table 3 reads majors.php once Ellen imports the majors CSV (db/m3-imports.sql);
-// until then it and the observed AI use columns come from window.M2 (tools/build.py).
+// Table 3 reads majors.php and the observed AI use columns read observed.php once
+// Ellen runs db/m3-imports.sql; until then they come from window.M2 (tools/build.py).
 // If a feed fails, the page falls back to the M2 snapshot so nothing breaks.
 (function () {
   "use strict";
@@ -20,18 +20,26 @@
         const live = merge(snap, exRes[0], fiRes[0]);
         if (live) {
           fillTables(live);
-          // Table 3 is a third call. If majors.php isn't live yet (the two
-          // imports haven't run), Table 3 keeps the snapshot and the rest
-          // stays live.
-          $.getJSON(FEEDS + "majors.php")
-            .done(function (rows) {
-              if (mergeMajors(live, rows)) {
-                fillMajors(live);
-              }
-            })
-            .always(function () {
-              draw(live, "live");
-            });
+          // Observed AI use and Table 3 are extra calls. If observed.php or
+          // majors.php isn't live yet (the imports haven't run), that part
+          // keeps the snapshot and the rest stays live.
+          const observed = $.when(
+            $.getJSON(FEEDS + "observed.php?by=exposure"),
+            $.getJSON(FEEDS + "observed.php?by=field")
+          ).done(function (obExRes, obFiRes) {
+            if (mergeObserved(live, obExRes[0], obFiRes[0])) {
+              fillTables(live);
+            }
+          });
+          const majors = $.getJSON(FEEDS + "majors.php").done(function (rows) {
+            if (mergeMajors(live, rows)) {
+              fillMajors(live);
+            }
+          });
+          // Draw once both calls finish, whether they worked or not.
+          $.when(settled(observed), settled(majors)).done(function () {
+            draw(live, "live");
+          });
         } else {
           draw(snap, "a feed sent an error");
         }
@@ -42,7 +50,7 @@
   };
 
   // Puts the live rows on top of the snapshot. Live numbers win; the observed-use
-  // columns and the majors stay from the snapshot until they're in the database.
+  // columns start from the snapshot and mergeObserved swaps them in if it can.
   const merge = function (snap, exposure, fields) {
     if (!Array.isArray(exposure) || !Array.isArray(fields) || !snap) {
       return null;
@@ -75,6 +83,49 @@
       return r;
     });
     return D;
+  };
+
+  // $.when stops at the first failed call, so this turns a call that might fail
+  // into one that always finishes.
+  const settled = function (call) {
+    const done = $.Deferred();
+    call.always(function () {
+      done.resolve();
+    });
+    return done.promise();
+  };
+
+  // Puts live observed AI use (observed.php) on top of the snapshot's columns.
+  // A level or field the feed doesn't send keeps its snapshot value.
+  const mergeObserved = function (D, exposure, fields) {
+    if (!Array.isArray(exposure) || !Array.isArray(fields) ||
+        exposure.length === 0 || fields.length === 0) {
+      return false;
+    }
+    const byLevel = {};
+    exposure.forEach(function (r) {
+      byLevel[r.AIExposure] = r;
+    });
+    const byField = {};
+    fields.forEach(function (r) {
+      byField[r.Category] = r;
+    });
+    D.exposure.forEach(function (r) {
+      const o = byLevel[r.AIExposure];
+      if (o) {
+        r.ObservedJobs = o.ObservedJobs;
+        r.AvgObservedUse = o.AvgObservedUse;
+      }
+    });
+    D.fields.forEach(function (r) {
+      const o = byField[r.Category];
+      if (o) {
+        r.ObservedJobs = o.ObservedJobs;
+        r.AvgObservedUse = o.AvgObservedUse;
+      }
+    });
+    D.observedLive = true;
+    return true;
   };
 
   // Puts the live majors on top of the snapshot. The feed sends 73 majors plus
@@ -181,7 +232,10 @@
       source === "live"
         ? (D.majorsLive
             ? "Live: all three tables and nine charts just loaded from ellenjun_aijobs."
-            : "Live: Tables 1 and 2 and their six charts just loaded from ellenjun_aijobs. Table 3 is the Milestone 2 snapshot until the majors data is imported.")
+            : "Live: Tables 1 and 2 and their six charts just loaded from ellenjun_aijobs. Table 3 is the Milestone 2 snapshot until the majors data is imported.") +
+          (D.observedLive
+            ? ""
+            : " Observed AI use is the Milestone 2 snapshot until that data is imported.")
         : "Showing the Milestone 2 snapshot: " + source + ".";
   }
   if (!D || typeof Chart === "undefined") {

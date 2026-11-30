@@ -384,13 +384,8 @@
           </p>
         </div>
       </div>
-      <p class="sub">
-        Teammates' 13b charts that fit here:
-        <span class="need"
-          >[NEED: Jerry, Keanna, Mikayla, Ellen, link your 13b charts so we can
-          swap in the strongest]</span
-        >
-      </p>
+      <!-- [NEED: Jerry, Keanna, Mikayla, Ellen, link your 13b charts here so we
+        can swap in the strongest for the final build] -->
 
       <!-- ============ FEEDS ============ -->
       <section class="section-head" id="feeds">
@@ -422,13 +417,21 @@
           <code>api/jobs.php</code>: every occupation, or one field with
           <code>?field=Tech</code>, or one job with <code>?occupation=Software developers</code>.
         </li>
+        <li>
+          <code>api/majors.php</code>: one row per major plus the all-majors
+          row (Table 3). It reads the <code>major_summary</code> view, so it
+          goes live once the grad outcomes data is imported; until then
+          Table 3 shows the Milestone 2 snapshot.
+        </li>
       </ul>
       <p>
-        <span class="need"
-          >[NEED: Ellen, import observed_ai_use_by_job.csv and
-          grad_outcomes_by_major.csv; NEED: group, pick the one iyaserver
-          account that hosts the graded site]</span
-        >
+        The site and its feeds run on Caleb's iyaserver space. The observed AI
+        use columns and Table 3 read the Milestone 2 snapshot until the
+        Anthropic and NY Fed tables are imported with
+        <code>db/m3-imports.sql</code>.
+        <!-- [NEED: Ellen, run db/m3-imports.sql on ellenjun_aijobs (imports
+          observed AI use by occupation and grad outcomes by major).
+          NEED: group, confirm calebnew as the graded host in docs/decisions.md] -->
       </p>
     </main>
     <footer>
