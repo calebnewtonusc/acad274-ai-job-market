@@ -115,6 +115,16 @@ footer {
   letter-spacing: -0.01em;
   color: #fffaf6;
   text-decoration: none;
+  transform-origin: left center;
+  transition: transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.brand:hover,
+.brand:focus-visible {
+  transform: scale(1.04);
+}
+.brand:active {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
 }
 .brand-logo {
   height: 52px;
@@ -137,7 +147,9 @@ nav a {
   text-decoration: none;
   padding: 4px 0;
   border-bottom: 2px solid transparent;
+  transform-origin: center;
   transition:
+    transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1),
     border-color 0.15s,
     color 0.15s;
 }
@@ -145,6 +157,11 @@ nav a:hover,
 nav a:focus-visible {
   color: #ffffff;
   border-bottom-color: #ffffff;
+  transform: scale(1.08);
+}
+nav a:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
 }
 nav a.current {
   color: #ffffff;
@@ -203,6 +220,20 @@ a {
 a:hover,
 a:focus-visible {
   color: var(--ink);
+}
+/* Standalone actions, not links sitting inside a sentence. */
+.ui-press {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1), color 0.15s;
+}
+.ui-press:hover,
+.ui-press:focus-visible {
+  transform: scale(1.05);
+}
+.ui-press:active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
 }
 
 /* Cards and grids */
@@ -341,6 +372,34 @@ tbody tr:hover td {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
+.resources .card {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1.2, 0.36, 1),
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.resources .card:has(h3 a:hover),
+.resources .card:has(h3 a:focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(86, 33, 17, 0.12);
+}
+.resources .card:has(h3 a:active) {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 0.08s;
+}
+.resources h3 a {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1), color 0.15s;
+}
+.resources h3 a:hover,
+.resources h3 a:focus-visible {
+  transform: scale(1.03);
+}
+.resources h3 a:active {
+  transform: scale(0.98);
+  transition-duration: 0.08s;
+}
 
 /* Feeds */
 code {
@@ -410,6 +469,21 @@ footer {
 }
 .seg {
   cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.18s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+.seg:hover,
+.seg:focus-visible {
+  transform: scale(1.045);
+}
+.seg:active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+.pan-stage.is-open .seg,
+.pan-stage.is-closing .seg {
+  transform: none;
 }
 .seg-shape {
   stroke: #fff7f2;
@@ -489,10 +563,21 @@ footer {
   font-weight: 700;
   padding: 8px 14px;
   cursor: pointer;
+  transform-origin: center;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1),
+    background 0.15s ease,
+    box-shadow 0.16s ease;
 }
 .pan-back:hover,
 .pan-back:focus-visible {
   background: #c4532c;
+  transform: scale(1.06);
+  box-shadow: 0 6px 16px rgba(86, 33, 17, 0.22);
+}
+.pan-back:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
 }
 .bubble-title {
   position: absolute;
@@ -540,12 +625,23 @@ footer {
   color: #6b2c16;
   cursor: pointer;
   box-shadow: inset 0 0 0 2px rgba(255, 248, 244, 0.28);
+  transform-origin: center;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1),
+    filter 0.16s ease,
+    box-shadow 0.16s ease;
 }
 .job-bubble:hover,
-.job-bubble:focus-visible {
-  z-index: 2;
+.job-bubble:focus-visible,
+.job-bubble.is-on {
+  z-index: 3;
   filter: brightness(1.06);
   outline: 3px solid #fffaf6;
+  transform: scale(1.08);
+}
+.job-bubble:active {
+  transform: scale(0.92);
+  transition-duration: 0.08s;
 }
 .bubble-detail[hidden] {
   display: none;
@@ -570,11 +666,61 @@ footer {
   font-family: "Museo Moderno", sans-serif;
   font-size: 1.05rem;
 }
+.bubble-detail.is-in {
+  transform-origin: right bottom;
+  animation: detail-pop 0.22s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+@keyframes detail-pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .pan-svg,
   .bubble-layer,
-  .seg-shape {
+  .seg-shape,
+  .seg,
+  .brand,
+  nav a,
+  .pan-back,
+  .job-bubble,
+  .ui-press,
+  .resources .card,
+  .resources h3 a,
+  .ex-controls select,
+  .ex-controls fieldset label {
     transition: none;
+  }
+  .brand,
+  .brand:hover,
+  .brand:active,
+  nav a,
+  nav a:hover,
+  nav a:active,
+  .seg,
+  .seg:hover,
+  .seg:active,
+  .pan-back,
+  .pan-back:hover,
+  .pan-back:active,
+  .job-bubble,
+  .job-bubble:hover,
+  .job-bubble.is-on,
+  .job-bubble:active,
+  .ui-press,
+  .ui-press:hover,
+  .ui-press:active,
+  .resources .card,
+  .resources h3 a,
+  .resources h3 a:hover,
+  .resources h3 a:active,
+  .ex-controls select,
+  .ex-controls select:hover,
+  .ex-controls fieldset label,
+  .ex-controls fieldset label:hover {
+    transform: none;
+  }
+  .bubble-detail.is-in {
+    animation: none;
   }
 }
 
@@ -583,7 +729,46 @@ footer {
 .ex-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; }
 .ex-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
 .ex-controls fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.8rem; }
-.ex-controls fieldset label { flex-direction: row; align-items: center; font-weight: 400; }
-.ex-controls select, .ex-controls input[type=search] { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; min-width: 12rem; }
+.ex-controls fieldset label {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 2px 8px;
+  transition: transform 0.15s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.15s ease;
+}
+.ex-controls fieldset label:hover,
+.ex-controls fieldset label:focus-within {
+  transform: scale(1.05);
+  background: #fff3ea;
+}
+.ex-controls fieldset label:active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+.ex-controls select, .ex-controls input[type=search] {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-width: 12rem;
+  transition: transform 0.15s cubic-bezier(0.22, 1.2, 0.36, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ex-controls select { cursor: pointer; transform-origin: left center; }
 .ex-controls select:hover, .ex-controls input[type=search]:hover { border-color: var(--accent); }
+.ex-controls select:hover,
+.ex-controls select:focus-visible {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(86, 33, 17, 0.12);
+}
+.ex-controls select:active {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+.ex-controls input[type=search]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(226, 99, 44, 0.28);
+}
 .ex-headline { font-size: 1.15rem; color: var(--ink); margin-top: 1rem; }

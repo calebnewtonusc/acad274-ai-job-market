@@ -1026,7 +1026,14 @@
       node.title = fact;
       circle.node = node;
       node.addEventListener("click", function () {
+        bubbleCanvas.querySelectorAll(".job-bubble.is-on").forEach(function (other) {
+          other.classList.remove("is-on");
+        });
+        node.classList.add("is-on");
         detail.hidden = false;
+        detail.classList.remove("is-in");
+        void detail.offsetWidth;
+        detail.classList.add("is-in");
         detail.innerHTML =
           "<strong>" +
           escapeHtml(job.n) +
