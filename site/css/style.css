@@ -429,7 +429,7 @@ footer {
   stroke-width: 10;
 }
 .seg-label {
-  font-family: "Caveat", "Museo Moderno", cursive;
+ font-family:"Museo Moderno";
   font-weight: 700;
   pointer-events: none;
 }
@@ -499,7 +499,7 @@ footer {
   z-index: 5;
   margin: 0;
   max-width: 12ch;
-  font-family: "Caveat", "Museo Moderno", cursive;
+  font-family:"Museo Moderno";
   font-size: clamp(2rem, 4.4vw, 3.2rem);
   font-weight: 700;
   line-height: 0.95;
@@ -535,7 +535,7 @@ footer {
   justify-content: center;
   text-align: center;
   line-height: 0.95;
-  font-family: "Caveat", "Museo Moderno", cursive;
+ font-family: "Glacial Indifference";
   font-weight: 700;
   color: #6b2c16;
   cursor: pointer;
