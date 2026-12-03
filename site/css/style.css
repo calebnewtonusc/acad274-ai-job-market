@@ -39,10 +39,12 @@
   --lvl-high: #ea580c;
   --lvl-veryhigh: #9a3412;
   --series-2: #334155;
+  /* Half of the old inset: (viewport - 1100px) / 2 + 16px. */
+  --page-edge: max(8px, calc((100vw - 1100px) / 4 + 8px));
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Inter", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.5; }
-header, main, footer { max-width: 1100px; margin: 0 auto; padding: 16px; }
+header, main, footer { max-width: none; margin: 0 auto; padding: 8px var(--page-edge); }
 nav a { color: var(--ink); text-decoration: none; margin-right: 16px; border-bottom: 2px solid transparent; }
 nav a:hover, nav a.current { border-bottom-color: var(--accent); }
 table { border-collapse: collapse; width: 100%; background: #fff; }
@@ -87,19 +89,23 @@ header,
 main,
 footer {
   width: 100%;
-  max-width: 1100px;
+  max-width: none;
   margin: 0 auto;
-  padding: 16px;
+  padding: 8px var(--page-edge);
 }
 
-/* Header and nav */
+/* Header and nav. Full-width orange bar, sampled from the Crisp sketch (#e2632c). */
 .site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  padding-top: 20px;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 14px var(--page-edge);
+  background: #e2632c;
 }
 .brand {
   display: inline-flex;
@@ -107,7 +113,7 @@ footer {
   gap: 12px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #fffaf6;
   text-decoration: none;
 }
 .brand-logo {
@@ -115,9 +121,11 @@ footer {
   width: auto;
   display: block;
   transform: translateY(-8px);
+  /* Logo art is the same orange as the bar. Flatten it to white. */
+  filter: brightness(0) invert(1);
 }
 .brand span {
-  color: var(--accent);
+  color: #fffaf6;
 }
 nav {
   display: flex;
@@ -125,7 +133,7 @@ nav {
   gap: 4px 18px;
 }
 nav a {
-  color: var(--ink);
+  color: #fffaf6;
   text-decoration: none;
   padding: 4px 0;
   border-bottom: 2px solid transparent;
@@ -135,11 +143,12 @@ nav a {
 }
 nav a:hover,
 nav a:focus-visible {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+  color: #ffffff;
+  border-bottom-color: #ffffff;
 }
 nav a.current {
-  border-bottom-color: var(--accent);
+  color: #ffffff;
+  border-bottom-color: #ffffff;
   font-weight: 600;
 }
 
@@ -345,9 +354,228 @@ code {
 footer {
   color: var(--muted);
   font-size: 0.85rem;
-  padding-bottom: 40px;
+  padding-bottom: 20px;
   margin-top: 48px;
   border-top: 1px solid var(--line);
+}
+
+/* Home pan: categories in the skillet, jobs as bubbles after a click. */
+.pan-hero {
+  width: 100%;
+  max-width: 100%;
+  margin: 8px 0 4px;
+  overflow: clip;
+}
+.pan-heading {
+  margin: 8px 0 4px;
+  color: #c4532c;
+}
+.pan-hint {
+  margin: 0 0 4px;
+  max-width: 62ch;
+}
+.pan-stage {
+  position: relative;
+}
+.pan-stage.is-open,
+.pan-stage.is-closing {
+  /* The scaled pan is much wider than the page. Clip it so the zoom
+     does not add an empty horizontal scroll. */
+  overflow: hidden;
+}
+.pan-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.pan-handle {
+  fill: #e2632c;
+}
+.pan-rim {
+  fill: #fff6ef;
+  stroke: #e2632c;
+  stroke-width: 34;
+}
+.pan-well {
+  fill: #fff8f4;
+  stroke: none;
+}
+.pan-inner-ring {
+  fill: none;
+  stroke: #f0a06a;
+  stroke-width: 8;
+  pointer-events: none;
+}
+.seg {
+  cursor: pointer;
+}
+.seg-shape {
+  stroke: #fff7f2;
+  stroke-width: 8;
+  stroke-linejoin: round;
+  transition: filter 0.15s ease;
+}
+.seg:hover .seg-shape,
+.seg:focus-visible .seg-shape {
+  filter: brightness(1.08);
+}
+.seg:focus {
+  outline: none;
+}
+.seg:focus-visible .seg-shape {
+  stroke: #fff;
+  stroke-width: 10;
+}
+.seg-label {
+  font-family: "Caveat", "Museo Moderno", cursive;
+  font-weight: 700;
+  pointer-events: none;
+}
+.pan-stage.is-open .pan-handle,
+.pan-stage.is-open .pan-rim,
+.pan-stage.is-open .pan-well,
+.pan-stage.is-open .pan-inner-ring,
+.pan-stage.is-open .seg:not(.is-chosen),
+.pan-stage.is-closing .pan-handle,
+.pan-stage.is-closing .pan-rim,
+.pan-stage.is-closing .pan-well,
+.pan-stage.is-closing .pan-inner-ring,
+.pan-stage.is-closing .seg:not(.is-chosen),
+.pan-stage.is-open .is-chosen .seg-label,
+.pan-stage.is-closing .is-chosen .seg-label {
+  visibility: hidden;
+}
+.pan-stage.is-open .is-chosen .seg-shape,
+.pan-stage.is-closing .is-chosen .seg-shape {
+  stroke: none;
+}
+.pan-stage.is-open .pan-svg {
+  pointer-events: none;
+  transform: translate(var(--pan-tx, 0px), var(--pan-ty, 0px)) scale(var(--pan-zoom, 1));
+}
+.pan-stage.is-closing .pan-svg {
+  pointer-events: none;
+}
+.bubble-layer {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: #e07a4a;
+  transition:
+    opacity 0.12s linear,
+    visibility 0s linear 0.12s;
+}
+.pan-stage.is-open .bubble-layer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.16s linear 0.5s,
+    visibility 0s linear 0.5s;
+}
+.pan-back {
+  position: absolute;
+  z-index: 5;
+  border: 0;
+  border-radius: 999px;
+  background: #e2632c;
+  color: #fffaf6;
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.pan-back:hover,
+.pan-back:focus-visible {
+  background: #c4532c;
+}
+.bubble-title {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  max-width: 12ch;
+  font-family: "Caveat", "Museo Moderno", cursive;
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: #fffaf6;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  pointer-events: none;
+}
+.bubble-note {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  max-width: 26ch;
+  color: #6b2c16;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+.bubble-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.job-bubble {
+  position: absolute;
+  border: 0;
+  border-radius: 50%;
+  padding: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 0.95;
+  font-family: "Caveat", "Museo Moderno", cursive;
+  font-weight: 700;
+  color: #6b2c16;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px rgba(255, 248, 244, 0.28);
+}
+.job-bubble:hover,
+.job-bubble:focus-visible {
+  z-index: 2;
+  filter: brightness(1.06);
+  outline: 3px solid #fffaf6;
+}
+.bubble-detail[hidden] {
+  display: none;
+}
+.bubble-detail {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  width: min(250px, calc(100% - 32px));
+  max-height: 156px;
+  overflow: auto;
+  background: #fffaf6;
+  color: #562111;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bubble-detail strong {
+  font-family: "Museo Moderno", sans-serif;
+  font-size: 1.05rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pan-svg,
+  .bubble-layer,
+  .seg-shape {
+    transition: none;
+  }
 }
 
 /* Field explorer on data.html (M3 interactive beta). Added by Caleb, restyle freely. */

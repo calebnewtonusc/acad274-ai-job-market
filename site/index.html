@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home | AI and the Job Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -65,6 +71,32 @@
             Lumina Foundation and Gallup, 2026 State of Higher Education Study,
             fielded Oct 2025.
           </p>
+        </div>
+      </section>
+
+      <section class="pan-hero" aria-labelledby="pan-heading">
+        <h2 id="pan-heading" class="pan-heading">Pick a category</h2>
+        <p class="pan-hint">
+          Each piece is one job category. Click a piece and that piece zooms in
+          to the jobs inside it.
+        </p>
+        <div class="pan-stage" id="pan-stage">
+          <svg
+            id="pan-svg"
+            class="pan-svg"
+            viewBox="40 95 990 760"
+            role="group"
+            aria-label="Job categories"
+          ></svg>
+          <div class="bubble-layer" id="bubble-layer" aria-hidden="true">
+            <button type="button" class="pan-back" id="pan-back">
+              All categories
+            </button>
+            <h3 class="bubble-title" id="bubble-title"></h3>
+            <p class="bubble-note" id="bubble-note"></p>
+            <div class="bubble-canvas" id="bubble-canvas"></div>
+            <div class="bubble-detail" id="bubble-detail" hidden></div>
+          </div>
         </div>
       </section>
 
@@ -133,5 +165,6 @@
       ACAD 274, Fall 2026, Group 1: Caleb Newton, Keanna Bantay, Mikayla Wang,
       Jerry Wu, Ellen Jung. Alpha build for Milestone 3.
     </footer>
+    <script src="js/pan.js"></script>
   </body>
 </html>
