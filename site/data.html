@@ -19,11 +19,9 @@
       <p class="kicker">Milestone 3 data</p>
       <h1>Three tables, nine charts</h1>
       <p class="lede">
-        Tables 1 and 2 and their six charts load live from our database,
-        <code>ellenjun_aijobs</code>, through <code>exposure.php</code> and
-        <code>fields.php</code>. The observed AI use columns (Anthropic) and
-        Table 3 (NY Fed recent-grad outcomes) still come from our cleaned CSVs
-        until those two datasets are imported.
+        All three tables and all nine charts load live from
+        <code>ellenjun_aijobs</code>. Exposure, fields, observed AI use, and
+        recent-grad outcomes each come from their own feed.
       </p>
       <p class="sub" id="data-status">Loading data...</p>
 
@@ -150,6 +148,13 @@
         <h3>
           2c. Predicted exposure vs observed use, sized by 2025 employment
         </h3>
+        <div class="c2c-tools">
+          <label>Find a field or job
+            <input id="c2c-search" type="search" placeholder="Tech, or Software developers" autocomplete="off">
+          </label>
+          <button type="button" id="c2c-back" hidden>All fields</button>
+        </div>
+        <p class="chart-note" id="c2c-status">Each bubble is one field. Click a field to see its jobs on the same axes.</p>
         <div class="chart-box tall">
           <canvas
             id="c2c"
@@ -157,6 +162,7 @@
             aria-label="Bubble chart of predicted exposure against observed AI use by field"
           ></canvas>
         </div>
+        <div id="c2c-job" hidden></div>
         <p class="chart-note">
           Caleb's 13b bubble chart is the same idea and could replace this one;
           it averages observed use weighted by employment over joined
@@ -325,121 +331,6 @@
         <p class="sub">Shows the 15 biggest jobs in the field by 2025 employment. Projected change is 2025 to 2035, from Ellen's occupation dataset.</p>
       </div>
 
-      <!-- ============ INTERACTIVE IDEAS ============ -->
-      <section class="section-head" id="interactive">
-        <p class="kicker">For M3 and M4</p>
-        <h2>Interactive ideas</h2>
-        <p>
-          Brainstorm only, nothing committed yet. Each one reads a feed we
-          already have.
-        </p>
-      </section>
-      <div class="grid">
-        <div class="card">
-          <h3>Pick your field or major</h3>
-          <p>
-            A dropdown or search box that highlights one field across all nine
-            charts and shows its row from Tables 2 and 3. Reviewers asked for
-            this at M1. Reads <code>fields.php</code> and
-            <code>jobs.php?field=</code>.
-          </p>
-          <img src="images/crisp1.jpeg" alt="crisp1" class="storyboard">
-        </div>
-        <div class="card">
-          <h3>Drill down from field to job</h3>
-          <p>
-            Click a bubble in 2c to load that field's occupations into a scatter
-            of observed use against projected change. Reads
-            <code>jobs.php?field=</code>.
-          </p>
-          <img src="images/crisp2.jpeg" alt="crisp2" class="storyboard">
-        </div>
-        <div class="card">
-          <h3>Exposure threshold slider</h3>
-          <p>
-            A slider for what counts as "exposed" (Very high only, High and up,
-            Moderate and up) that redraws 2a and the headline share live.
-          </p>
-          <img src="images/crisp3.jpeg" alt="crisp3" class="storyboard">
-        </div>
-        <div class="card">
-          <h3>Weighting toggle</h3>
-          <p>
-            Switch between "every occupation counts once" and "weight by 2025
-            employment". The averages in Tables 1 and 2 change, which shows how
-            much a few large jobs drive the story.
-          </p>
-          <img src="images/Frame 1.png" alt="frame1" class="storyboard">
-        </div>
-        <div class="card">
-          <h3>Education and experience filters</h3>
-          <p>
-            Checkboxes for required education and work experience that filter
-            every chart. Tests whether entry jobs are the exposed ones. Reads
-            <code>experience.php</code>.
-          </p>
-          <img src="images/Frame 2.png" alt="frame2" class="storyboard">
-        </div>
-        <div class="card">
-          <h3>Prediction vs reality narrative</h3>
-          <p>
-            A scroll story that steps through Low to Very high, revealing
-            observed use one level at a time, ending on the field the reader
-            picked.
-          </p>
-        <img src="images/Frame 3.png" alt="frame3" class="storyboard">
-        </div>
-        
-      </div>
-       
-     
-
-      <!-- ============ FEEDS ============ -->
-      <section class="section-head" id="feeds">
-        <p class="kicker">JSON feeds</p>
-        <h2>php pages that output our data as JSON</h2>
-        <p>
-          Built by Caleb. Each runs one aggregate SELECT on Ellen's
-          <code>aijobs_categorized</code> table in <code>ellenjun_aijobs</code>
-          and returns a JSON array. They run on iyaserver only, since they need
-          the database login in a gitignored <code>config.php</code>.
-        </p>
-      </section>
-      <ul class="list">
-        <li>
-          <code>api/fields.php</code>: every field with jobs, employment,
-          average change, average wage and high-exposure share (same math as
-          the <code>field_summary</code> view, Table 2), plus how many of each
-          field's jobs sit at each exposure level.
-        </li>
-        <li>
-          <code>api/exposure.php</code>: one row per AI exposure level, Low to
-          Very high (same math as <code>exposure_summary</code>, Table 1).
-        </li>
-        <li>
-          <code>api/experience.php</code>: one row per work experience level
-          (same math as <code>experience_summary</code>).
-        </li>
-        <li>
-          <code>api/jobs.php</code>: every occupation, or one field with
-          <code>?field=Tech</code>, or one job with <code>?occupation=Software developers</code>.
-        </li>
-        <li>
-          <code>api/majors.php</code>: one row per major plus the all-majors
-          row (Table 3). It reads the <code>major_summary</code> view, so it
-          goes live once the grad outcomes data is imported; until then
-          Table 3 shows the Milestone 2 snapshot.
-        </li>
-      </ul>
-      <p>
-        The site and its feeds run on Caleb's iyaserver space. The observed AI
-        use columns and Table 3 read the Milestone 2 snapshot until the
-        Anthropic and NY Fed tables are imported with
-        <code>db/m3-imports.sql</code>.
-        <!-- [NEED: Ellen, run db/m3-imports.sql on ellenjun_aijobs (imports
-          observed AI use by occupation and grad outcomes by major).
-          NEED: group, confirm calebnew as the graded host in docs/decisions.md] -->
-      </p>
     </main>
     <footer>
       ACAD 274, Fall 2026, Group 1. Sources: Ellen's occupation dataset

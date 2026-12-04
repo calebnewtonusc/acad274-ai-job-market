@@ -79,7 +79,7 @@
           <ul class="list"><li>Bars morph to 0.001, 0.008, 0.060, 0.241 (chart.data update + chart.update(), 1000 ms).</li><li>At 0:23 the High and Very high bars pulse an accent outline 3 times.</li><li>The callout slides in from the right edge (animate right, 500 ms).</li></ul>
           <p><strong>Interaction</strong></p>
           <ul class="list"><li>Hovering a bar shows its job count (180 jobs for High, 190 for Very high).</li></ul>
-          <p class="sub">Data: exposure.php observed columns. Live once Ellen runs db/m3-imports.sql, snapshot until then.</p>
+          <p class="sub">Data: observed.php?by=exposure, live from ellenjun_aijobs.</p>
         </article>
         <article class="card frame">
           <p class="kicker">Frame 4, 0:31 to 0:47 (16 s)</p>
@@ -91,7 +91,7 @@
           <ul class="list"><li>All 21 rows drop in one after another (60 ms apart, chained setTimeout).</li><li>Every other row fades to 0.3 opacity. The two highlighted rows grow from 28px to 44px tall.</li></ul>
           <p><strong>Interaction</strong></p>
           <ul class="list"><li>A &quot;Show all fields&quot; toggle brings the other 19 rows back.</li></ul>
-          <p class="sub">Data: fields.php HighExposurePct (live) and AvgObservedUse (live after the import).</p>
+          <p class="sub">Data: fields.php HighExposurePct and observed.php?by=field, both live from ellenjun_aijobs.</p>
         </article>
         <article class="card frame">
           <p class="kicker">Frame 5, 0:47 to 0:59 (12 s)</p>
@@ -103,7 +103,7 @@
           <ul class="list"><li>Bars grow left to right one at a time, 500 ms apart (setTimeout chain).</li><li>A dashed line draws across at 4.2% (animate width 0 to 100%).</li></ul>
           <p><strong>Interaction</strong></p>
           <ul class="list"><li>Next.</li></ul>
-          <p class="sub">Data: majors.php (major_summary view). Live once Ellen runs db/m3-imports.sql, snapshot until then.</p>
+          <p class="sub">Data: majors.php (major_summary view), live from ellenjun_aijobs.</p>
         </article>
         <article class="card frame">
           <p class="kicker">Frame 6, 0:59 to 1:14 (15 s)</p>
@@ -129,6 +129,71 @@
           <ul class="list"><li>Replay starts at Frame 1. Explore the data goes to data.html.</li></ul>
           <p class="sub">Data: Same numbers as Frames 3 to 5.</p>
         </article>
+      </div>
+
+      <section class="section-head" id="interactive">
+        <p class="kicker">For M3 and M4</p>
+        <h2>Interactive ideas</h2>
+        <p>
+          Brainstorm only, nothing committed yet. Each one reads a feed we
+          already have.
+        </p>
+      </section>
+      <div class="grid">
+        <div class="card">
+          <h3>Pick your field or major</h3>
+          <p>
+            A dropdown or search box that highlights one field across all nine
+            charts and shows its row from Tables 2 and 3. Reviewers asked for
+            this at M1. Reads <code>fields.php</code> and
+            <code>jobs.php?field=</code>.
+          </p>
+          <img src="images/crisp1.jpeg" alt="Sketch of picking a field or major" class="storyboard">
+        </div>
+        <div class="card">
+          <h3>Drill down from field to job</h3>
+          <p>
+            Click a bubble in 2c to load that field's occupations into a scatter
+            of observed use against projected change. Reads
+            <code>jobs.php?field=</code>.
+          </p>
+          <img src="images/crisp2.jpeg" alt="Sketch of drilling from a field into its jobs" class="storyboard">
+        </div>
+        <div class="card">
+          <h3>Exposure threshold slider</h3>
+          <p>
+            A slider for what counts as "exposed" (Very high only, High and up,
+            Moderate and up) that redraws 2a and the headline share live.
+          </p>
+          <img src="images/crisp3.jpeg" alt="Sketch of an exposure threshold slider" class="storyboard">
+        </div>
+        <div class="card">
+          <h3>Weighting toggle</h3>
+          <p>
+            Switch between "every occupation counts once" and "weight by 2025
+            employment". The averages in Tables 1 and 2 change, which shows how
+            much a few large jobs drive the story.
+          </p>
+          <img src="images/Frame 1.png" alt="Storyboard frame for the weighting toggle" class="storyboard">
+        </div>
+        <div class="card">
+          <h3>Education and experience filters</h3>
+          <p>
+            Checkboxes for required education and work experience that filter
+            every chart. Tests whether entry jobs are the exposed ones. Reads
+            <code>experience.php</code>.
+          </p>
+          <img src="images/Frame 2.png" alt="Storyboard frame for education and experience filters" class="storyboard">
+        </div>
+        <div class="card">
+          <h3>Prediction vs reality narrative</h3>
+          <p>
+            A scroll story that steps through Low to Very high, revealing
+            observed use one level at a time, ending on the field the reader
+            picked.
+          </p>
+          <img src="images/Frame 3.png" alt="Storyboard frame for the prediction versus reality narrative" class="storyboard">
+        </div>
       </div>
     </main>
     <footer>

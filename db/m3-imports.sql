@@ -11,7 +11,9 @@
 -- Why observed_ai_use is keyed by Occupation: aijobs_categorized has no OccupationCode
 -- column, so the CSV was rebuilt to carry the occupation name. All 755 names were
 -- checked against aijobs_categorized on 11/25 and every one matches.
--- Written 11/25 night, NOT yet run against MySQL (the site login is read only).
+-- Applied 2026-12-04 on ellenjun_aijobs: observed_ai_use (755 rows),
+-- grad_outcomes (74 rows), and the three views below. CREATE TABLE will fail
+-- if it is run again, because those tables are already there.
 
 CREATE TABLE observed_ai_use (
   Occupation VARCHAR(255) NOT NULL,

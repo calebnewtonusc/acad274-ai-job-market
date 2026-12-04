@@ -59,9 +59,22 @@ tr:hover td { background: #fff7ed; }
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: "Glacial Indifference", Helvetica, Arial, sans-serif;
   color: var(--ink);
   line-height: 1.55;
+  /* Same wash as the home pan, so Data, Narrative, and Resources match it. */
+  background-color: #fffbfc;
+  background-image: linear-gradient(
+    125deg,
+    #fffbfc 0%,
+    #ffe0c2 40%,
+    #ffc497 75%,
+    #fff4ea 100%
+  );
+  background-size: 240% 240%;
+  background-attachment: fixed;
+  animation: gradient-flow 32s ease-in-out infinite;
 }
 
 @keyframes gradient-flow {
@@ -71,7 +84,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body { animation: none; }
+  body,
+  .pan-hero { animation: none; }
 }
 
 header,
@@ -79,11 +93,11 @@ footer {
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  padding: 8px var(--page-edge);
+  padding: 8px 40px;
 }
 
 main {
-  padding:20px;
+  padding: 20px 40px;
 }
 
 /* Header and nav. Full-width orange bar, sampled from the Crisp sketch (#e2632c). */
@@ -96,7 +110,8 @@ main {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: 14px var(--page-edge);
+  /* Same left and right inset as the page body. */
+  padding: 14px 40px;
   background: #e2632c;
 }
 .brand {
@@ -308,6 +323,55 @@ a:focus-visible {
   color: var(--muted);
   margin: 10px 0 0;
 }
+.c2c-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  margin-top: 8px;
+}
+.c2c-tools label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+}
+.c2c-tools input[type="search"] {
+  font: inherit;
+  min-width: min(100%, 18rem);
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.c2c-tools input[type="search"]:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(226, 99, 44, 0.28);
+}
+#c2c-back {
+  border: 0;
+  border-radius: 999px;
+  background: #e2632c;
+  color: #fffaf6;
+  font: inherit;
+  font-weight: 700;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+#c2c-back:hover,
+#c2c-back:focus-visible {
+  transform: scale(1.06);
+}
+#c2c-back:active {
+  transform: scale(0.94);
+}
+#c2c-job {
+  margin-top: 14px;
+}
+#c2c-job[hidden] {
+  display: none;
+}
 
 /* Tables */
 .tbl {
@@ -414,8 +478,8 @@ footer {
 /* Home pan: categories in the skillet, jobs as bubbles after a click. */
 .pan-hero {
   width:auto;
-  margin-left:-20px;
-  margin-right:-20px;
+  margin-left:-40px;
+  margin-right:-40px;
   margin-top:-20px;
   padding:40px;
   overflow: clip;
@@ -649,6 +713,11 @@ footer {
   transform: scale(0.92);
   transition-duration: 0.08s;
 }
+.bubble-layer.is-job .bubble-title,
+.bubble-layer.is-job .bubble-note,
+.bubble-layer.is-job .bubble-canvas {
+  visibility: hidden;
+}
 .bubble-detail[hidden] {
   display: none;
 }
@@ -656,21 +725,81 @@ footer {
   position: absolute;
   z-index: 6;
   box-sizing: border-box;
-  width: min(250px, calc(100% - 32px));
-  max-height: 156px;
-  overflow: auto;
-  background: #fffaf6;
-  color: #562111;
-  border-radius: 16px;
-  padding: 14px 16px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  width: min(640px, calc(100% - 36px));
+  background: transparent;
+  color: #e2632c;
+  padding: 0;
+  pointer-events: auto;
 }
-.bubble-detail strong {
+.job-back {
+  border: 0;
+  border-radius: 999px;
+  background: #fffaf6;
+  color: #6b2c16;
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.job-back:hover,
+.job-back:focus-visible {
+  transform: scale(1.06);
+}
+.job-back:active {
+  transform: scale(0.94);
+}
+.job-page-title {
+  margin: 8px 0 12px;
+  color: #6b2c16;
   font-family: "Museo Moderno", sans-serif;
-  font-size: 1.05rem;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.05;
+}
+.job-board {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.job-stat {
+  grid-column: span 2;
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px 12px 14px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(86, 33, 17, 0.14);
+}
+.job-stat.wide {
+  grid-column: span 3;
+}
+.job-label {
+  margin: 0;
+  color: #e2632c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.job-label small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.job-value {
+  margin: 8px 0 0;
+  color: #e2632c;
+  font-family: "Museo Moderno", sans-serif;
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+@media (max-width: 720px) {
+  .job-board {
+    grid-template-columns: 1fr 1fr;
+  }
+  .job-stat,
+  .job-stat.wide {
+    grid-column: span 1;
+  }
 }
 .bubble-detail.is-in {
   transform-origin: right bottom;
@@ -708,6 +837,12 @@ footer {
   .pan-back,
   .pan-back:hover,
   .pan-back:active,
+  #c2c-back,
+  #c2c-back:hover,
+  #c2c-back:active,
+  .job-back,
+  .job-back:hover,
+  .job-back:active,
   .job-bubble,
   .job-bubble:hover,
   .job-bubble.is-on,
@@ -800,24 +935,24 @@ footer {
   background-color: var(--muted); 
   width:auto; 
   height:400px;
-  margin-left:-20px;
-  margin-right:-20px;
+  margin-left:-40px;
+  margin-right:-40px;
   padding:50px 200px;
   align-content:center;
   text-align:center;
 }
 #section2 {
   width:auto; 
-  margin-left:-20px;
-  margin-right:-20px;
+  margin-left:-40px;
+  margin-right:-40px;
   padding:90px 100px;
   align-content:center;
 }
 #section3 {
   background-color: var(--paper); 
   width:auto; 
-  margin-left:-20px;
-  margin-right:-20px;
+  margin-left:-40px;
+  margin-right:-40px;
   padding:50px 200px;
   align-content:center;
   height:500px;
@@ -827,8 +962,8 @@ footer {
   background-color: var(--accent); 
   width:auto; 
   height:400px;
-  margin-left:-20px;
-  margin-right:-20px;
+  margin-left:-40px;
+  margin-right:-40px;
   margin-bottom:-20px;
   padding:70px 200px;
   display:flex;

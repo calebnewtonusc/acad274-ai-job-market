@@ -5,16 +5,18 @@
 // jobs.php                                    every job (831 rows)
 require __DIR__ . "/_feed.php";
 
-$cols = "Category, Occupation, Employment2025, Employment2035,
-         EmploymentChange, EmploymentChangePct, MedianWage2025, Education,
-         WorkExperience, JobTraining, AIExposure";
+$cols = "j.Category, j.Occupation, j.Employment2025, j.Employment2035,
+         j.EmploymentChange, j.EmploymentChangePct, j.MedianWage2025, j.Education,
+         j.WorkExperience, j.JobTraining, j.AIExposure, o.ObservedExposure";
+$from = "FROM aijobs_categorized j
+LEFT JOIN observed_ai_use o ON o.Occupation = j.Occupation";
 
 if (!empty($_GET["occupation"])) {
     $occ = $mysql->real_escape_string($_GET["occupation"]);
-    send_rows($mysql, "SELECT $cols FROM aijobs_categorized WHERE Occupation = '$occ'");
+    send_rows($mysql, "SELECT $cols $from WHERE j.Occupation = '$occ'");
 } elseif (!empty($_GET["field"])) {
     $field = $mysql->real_escape_string($_GET["field"]);
-    send_rows($mysql, "SELECT $cols FROM aijobs_categorized WHERE Category = '$field' ORDER BY CAST(NULLIF(REPLACE(REPLACE(TRIM(Employment2025), ',', ''), '—', ''), '') AS DECIMAL(12,2)) DESC");
+    send_rows($mysql, "SELECT $cols $from WHERE j.Category = '$field' ORDER BY CAST(NULLIF(REPLACE(REPLACE(TRIM(j.Employment2025), ',', ''), '—', ''), '') AS DECIMAL(12,2)) DESC");
 } else {
-    send_rows($mysql, "SELECT $cols FROM aijobs_categorized ORDER BY Category, Occupation");
+    send_rows($mysql, "SELECT $cols $from ORDER BY j.Category, j.Occupation");
 }

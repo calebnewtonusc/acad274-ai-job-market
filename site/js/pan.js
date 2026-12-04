@@ -546,20 +546,6 @@
     back.style.top = bpos.y.toFixed(1) + "px";
     placed.push({ x: bpos.x, y: bpos.y, w: bw, h: bh });
 
-    const dw = Math.min(250, (bubbleLayer.clientWidth || 800) * 0.36);
-    const dh = 156;
-    detail.style.width = dw.toFixed(0) + "px";
-    const dpos = slideInside(
-      bounds.maxX - dw - 12,
-      bounds.maxY - dh - 12,
-      dw,
-      dh,
-      placed
-    );
-    detail.style.left = dpos.x.toFixed(1) + "px";
-    detail.style.top = dpos.y.toFixed(1) + "px";
-    placed.push({ x: dpos.x, y: dpos.y, w: dw, h: dh });
-
     const tw = bubbleTitle.offsetWidth || 180;
     const th = bubbleTitle.offsetHeight || 52;
     const tpos = slideInside(bpos.x, bpos.y + bh + 8, tw, th, placed);
@@ -583,6 +569,106 @@
         h: box.h + gap * 2,
       };
     });
+    placeDetail();
+  };
+
+  // Widest horizontal slice of the open piece at this y.
+  const spanAt = function (y) {
+    const xs = [];
+    for (let i = 0; i < clipPts.length; i++) {
+      const a = clipPts[i];
+      const b = clipPts[(i + 1) % clipPts.length];
+      if ((a.y <= y && b.y > y) || (b.y <= y && a.y > y)) {
+        const t = (y - a.y) / (b.y - a.y);
+        xs.push(a.x + t * (b.x - a.x));
+      }
+    }
+    if (xs.length < 2) return null;
+    xs.sort(function (p, q) { return p - q; });
+    return { left: xs[0], right: xs[xs.length - 1] };
+  };
+
+  // Keep the stat cards inside the piece. The lower row is wider, so size
+  // from the narrow part of the silhouette instead of the bounding box.
+  const placeDetail = function () {
+    if (detail.hidden || !clipPts.length) return;
+    const bounds = shapeBounds();
+    const back = document.getElementById("pan-back");
+    const belowBack =
+      (parseFloat(back.style.top) || bounds.minY) + (back.offsetHeight || 36) + 12;
+    let dw = Math.min(560, Math.max(260, bounds.maxX - bounds.minX - 80));
+    let x = bounds.cx - dw / 2;
+    let y = belowBack;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      detail.style.width = dw.toFixed(0) + "px";
+      const dh = detail.offsetHeight || 300;
+      y = Math.max(belowBack, Math.min(bounds.cy - dh / 2, bounds.maxY - dh - 18));
+      const lower = spanAt(y + dh - 18) || spanAt(y + dh * 0.72);
+      const room = lower ? lower.right - lower.left - 36 : dw;
+      if (room > 200 && room < dw - 8) {
+        dw = room;
+        continue;
+      }
+      x = lower ? (lower.left + lower.right) / 2 - dw / 2 : bounds.cx - dw / 2;
+      const pad = 12;
+      const inside =
+        pointIn(x + pad, y + pad, clipPts) &&
+        pointIn(x + dw - pad, y + pad, clipPts) &&
+        pointIn(x + pad, y + dh - pad, clipPts) &&
+        pointIn(x + dw - pad, y + dh - pad, clipPts);
+      if (inside || dw <= 260) break;
+      dw = Math.max(260, dw - 36);
+    }
+    detail.style.width = dw.toFixed(0) + "px";
+    detail.style.left = x.toFixed(1) + "px";
+    detail.style.top = y.toFixed(1) + "px";
+  };
+
+  const closeJob = function () {
+    detail.hidden = true;
+    detail.innerHTML = "";
+    bubbleLayer.classList.remove("is-job");
+    bubbleCanvas.querySelectorAll(".job-bubble.is-on").forEach(function (other) {
+      other.classList.remove("is-on");
+    });
+  };
+
+  const showJob = function (job) {
+    const change = job.p == null || job.p === "" ? null : num(job.p);
+    const changeText =
+      change == null
+        ? "n/a"
+        : (change > 0 ? "+" : "") + change.toFixed(1) + "%";
+    const observed = job.o == null || job.o === "" ? null : num(job.o);
+    const observedText =
+      observed == null ? "n/a" : observed.toFixed(3);
+    const wage = num(job.w);
+    const level = job.x || "n/a";
+    detail.hidden = false;
+    detail.classList.remove("is-in");
+    void detail.offsetWidth;
+    detail.classList.add("is-in");
+    detail.innerHTML =
+      '<button type="button" class="job-back">All jobs</button>' +
+      '<h3 class="job-page-title">' + escapeHtml(job.n) + "</h3>" +
+      '<div class="job-board">' +
+      '<article class="job-stat"><p class="job-label">Predicted Exposure</p><p class="job-value">' +
+      escapeHtml(level).replace(" ", "<br>") +
+      "</p></article>" +
+      '<article class="job-stat"><p class="job-label">Observed AI-use <small>(rated from 0-1)</small></p><p class="job-value">' +
+      escapeHtml(observedText) +
+      "</p></article>" +
+      '<article class="job-stat"><p class="job-label">Projected Employment Change (%)</p><p class="job-value">' +
+      escapeHtml(changeText) +
+      "</p></article>" +
+      '<article class="job-stat wide"><p class="job-label">Number of Jobs in 2025</p><p class="job-value">' +
+      escapeHtml(Math.round(num(job.e) * 1000).toLocaleString("en-US")) +
+      "</p></article>" +
+      '<article class="job-stat wide"><p class="job-label">Median Wage</p><p class="job-value">' +
+      escapeHtml(wage ? "$" + Math.round(wage).toLocaleString("en-US") : "n/a") +
+      "</p></article></div>";
+    bubbleLayer.classList.add("is-job");
+    placeDetail();
   };
 
   const buildMask = function (width, height, inset) {
@@ -922,7 +1008,7 @@
   const renderBubbles = function (category, jobs) {
     stopFloat();
     bubbleCanvas.innerHTML = "";
-    detail.hidden = true;
+    closeJob();
     const width = bubbleLayer.clientWidth || bubbleCanvas.clientWidth || 880;
     const height = bubbleLayer.clientHeight || bubbleCanvas.clientHeight || 640;
     const sorted = jobs.slice().sort(function (a, b) {
@@ -1030,27 +1116,7 @@
           other.classList.remove("is-on");
         });
         node.classList.add("is-on");
-        detail.hidden = false;
-        detail.classList.remove("is-in");
-        void detail.offsetWidth;
-        detail.classList.add("is-in");
-        detail.innerHTML =
-          "<strong>" +
-          escapeHtml(job.n) +
-          "</strong><span>" +
-          escapeHtml(
-            Math.round(num(job.e) * 1000).toLocaleString("en-US") +
-              " jobs in 2025"
-          ) +
-          "</span><span>" +
-          escapeHtml(
-            wage
-              ? "Median wage $" + Math.round(wage).toLocaleString("en-US")
-              : "Wage not reported"
-          ) +
-          "</span><span>" +
-          escapeHtml("AI exposure: " + (job.x || "unknown")) +
-          "</span>";
+        showJob(job);
       });
       bubbleCanvas.appendChild(node);
     });
@@ -1083,6 +1149,8 @@
       e: row.Employment2025 != null ? row.Employment2025 : row.e,
       w: row.MedianWage2025 != null ? row.MedianWage2025 : row.w,
       x: row.AIExposure || row.x,
+      p: row.EmploymentChangePct != null ? row.EmploymentChangePct : row.p,
+      o: row.ObservedExposure != null ? row.ObservedExposure : row.o,
     };
   };
 
@@ -1119,7 +1187,7 @@
     bubbleTitle.textContent = name;
     bubbleNote.textContent = "Loading jobs…";
     bubbleCanvas.innerHTML = "";
-    detail.hidden = true;
+    closeJob();
     requestAnimationFrame(function () {
       if (openName === name) placeChrome();
     });
@@ -1131,7 +1199,7 @@
         jobs.length +
         " jobs in " +
         name +
-        ". Bigger circles are larger 2025 employment. Click a circle for the wage and AI exposure.";
+        ". Bigger circles are larger 2025 employment. Click a circle for its live numbers.";
       requestAnimationFrame(function () {
         if (openName !== name) return;
         placeChrome();
@@ -1168,7 +1236,7 @@
     stopFloat();
     openName = "";
     bubbleLayer.setAttribute("aria-hidden", "true");
-    detail.hidden = true;
+    closeJob();
     if (!stage.classList.contains("is-open")) {
       finishClose();
       return;
@@ -1207,6 +1275,9 @@
     else showCategory(name);
   };
 
+  detail.addEventListener("click", function (event) {
+    if (event.target.closest(".job-back")) closeJob();
+  });
   document.getElementById("pan-back").addEventListener("click", function () {
     if (location.hash) location.hash = "";
     else showPan();
