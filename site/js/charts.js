@@ -240,6 +240,7 @@
   }
   if (!D || typeof Chart === "undefined") {
     document.querySelectorAll(".chart-box").forEach(function (box) {
+      if (box.querySelector("#ex-chart")) return;
       box.textContent =
         "Chart could not load. Check that js/m2-data.js and Chart.js loaded.";
     });

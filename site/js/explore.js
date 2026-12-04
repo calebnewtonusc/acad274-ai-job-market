@@ -34,8 +34,58 @@
 
   // Ellen's numbers are text and some have commas ("1,595.2"), so parse them here.
   const num = function (v) {
-    const n = parseFloat(String(v).replace(/,/g, ""));
+    if (v == null || v === "") return null;
+    const n = parseFloat(String(v).replace(/,/g, "").replace(/—/g, ""));
     return isNaN(n) ? null : n;
+  };
+  // A live feed can return job names with blank change figures. Those rows
+  // would draw an empty chart, so they do not count.
+  const chartable = function (rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return false;
+    let scored = 0;
+    for (let i = 0; i < rows.length; i++) {
+      if (num(rows[i].EmploymentChangePct) !== null) scored++;
+    }
+    return scored * 2 >= rows.length;
+  };
+  const fieldNames = function () {
+    const rows = Array.isArray(window.JOBS) ? window.JOBS : [];
+    const seen = {};
+    const names = [];
+    for (let i = 0; i < rows.length; i++) {
+      const name = rows[i].Category;
+      if (name && !seen[name]) {
+        seen[name] = true;
+        names.push(name);
+      }
+    }
+    if (names.length) return names.sort();
+    const snap = window.M2 && window.M2.fields ? window.M2.fields : [];
+    return snap
+      .map(function (row) { return row.Category; })
+      .filter(Boolean)
+      .sort();
+  };
+  // jobs-data.js ships with the page, so a zip with no database still has bars.
+  const savedJobs = function (field) {
+    const rows = window.JOBS;
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(function (row) {
+      return row.Category === field;
+    });
+  };
+  const ensureCanvas = function () {
+    const existing = document.getElementById("ex-chart");
+    if (existing && document.body.contains(existing)) return existing;
+    chart = null;
+    const box = document.querySelector(".explorer .chart-box");
+    if (!box) return null;
+    box.replaceChildren();
+    const el = document.createElement("canvas");
+    el.id = "ex-chart";
+    el.setAttribute("aria-label", "Projected change for the biggest jobs in the chosen field");
+    box.appendChild(el);
+    return el;
   };
 
   // The lowest level the user counts as exposed, from the radio buttons.
@@ -62,28 +112,31 @@
 
   // Loads one field's jobs from the feed, then redraws.
   const loadField = function (field) {
+    if (!field) return;
     $("#ex-status").text("Loading " + field + "...");
     const drawRows = function (rows) {
-      if (!Array.isArray(rows) || rows.length === 0) {
-        jobs = [];
-        $("#ex-status").text("No jobs found for " + field + ".");
-        return;
-      }
+      if (!chartable(rows)) return false;
       jobs = rows;
       $("#ex-status").text("");
       redraw();
+      return true;
     };
+    // The page already has every occupation. Draw that first so a zip with no
+    // database, or a feed that comes back without change percentages, still
+    // has bars. Replace it only when the database rows are actually plottable.
+    if (!drawRows(savedJobs(field))) {
+      offlineJobs(field).done(function (rows) {
+        if (!drawRows(rows)) {
+          jobs = [];
+          $("#ex-status").text("No jobs found for " + field + ".");
+        }
+      }).fail(function () {
+        if (!jobs.length) $("#ex-status").text("The job list could not be loaded.");
+      });
+    }
     $.getJSON(FEEDS + "jobs.php", { field: field })
       .done(function (rows) {
-        if (Array.isArray(rows) && rows.length) drawRows(rows);
-        else offlineJobs(field).done(drawRows).fail(function () {
-          $("#ex-status").text("The job list could not be loaded.");
-        });
-      })
-      .fail(function () {
-        offlineJobs(field).done(drawRows).fail(function () {
-          $("#ex-status").text("The job list could not be loaded.");
-        });
+        drawRows(rows);
       });
   };
 
@@ -155,7 +208,9 @@
     }
 
     if (chart === null) {
-      chart = new Chart(document.getElementById("ex-chart"), {
+      const canvas = ensureCanvas();
+      if (!canvas || typeof Chart === "undefined") return;
+      chart = new Chart(canvas, {
         type: "bar",
         data: {
           labels: labels,
@@ -211,39 +266,42 @@
 
   $(function () {
     if (!document.getElementById("ex-chart") || typeof Chart === "undefined") {
+      const box = document.querySelector(".explorer .chart-box");
+      if (box && typeof Chart === "undefined") {
+        box.textContent = "Chart library did not load.";
+      }
       return;
     }
-    // Fill the dropdown from the fields feed, falling back to the M2 snapshot list.
+    // Fill the dropdown from the job list shipped with the page. fields.php
+    // can replace it later, but the bars do not wait on that request.
     const fill = function (names) {
+      if (!names.length) return;
+      const $sel = $("#ex-field");
+      const previous = $sel.val();
       // .text() escapes names like "Business & Finance" safely.
-      const $sel = $("#ex-field").empty();
+      $sel.empty();
       for (let i = 0; i < names.length; i++) {
         $sel.append($("<option>").val(names[i]).text(names[i]));
       }
       // Starts on a field where the exposed setting visibly changes the answer.
       const first = "Engineering & Architecture";
-      $sel.val(names.indexOf(first) !== -1 ? first : names[0]);
-      loadField($("#ex-field").val());
+      const pick = names.indexOf(previous) !== -1
+        ? previous
+        : names.indexOf(first) !== -1
+          ? first
+          : names[0];
+      $sel.val(pick);
+      if (pick !== previous) loadField(pick);
     };
+    fill(fieldNames());
     $.getJSON(FEEDS + "fields.php")
       .done(function (rows) {
-        fill(
-          rows
-            .map(function (r) {
-              return r.Category;
-            })
-            .sort(),
-        );
-      })
-      .fail(function () {
-        const snap = window.M2 ? window.M2.fields : [];
-        fill(
-          snap
-            .map(function (r) {
-              return r.Category;
-            })
-            .sort(),
-        );
+        if (!Array.isArray(rows)) return;
+        const names = rows
+          .map(function (r) { return r && r.Category; })
+          .filter(Boolean)
+          .sort();
+        fill(names);
       });
 
     $("#ex-field").on("change", function () {
