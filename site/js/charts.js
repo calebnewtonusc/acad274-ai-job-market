@@ -764,6 +764,7 @@
     let mode = "fields";
     let jobPoints = [];
     let allJobs = null;
+    let jobSnapshot = null;
     let token = 0;
     let searchTimer = 0;
     let searchToken = 0;
@@ -772,6 +773,39 @@
     const num = function (v) {
       const n = parseFloat(String(v == null ? "" : v).replace(/,/g, ""));
       return isNaN(n) ? null : n;
+    };
+    const hasObserved = function (rows) {
+      if (!Array.isArray(rows)) return false;
+      for (let i = 0; i < rows.length; i++) {
+        const value = rows[i].ObservedExposure;
+        if (value != null && value !== "") return true;
+      }
+      return false;
+    };
+    // A downloaded zip has no config.php, so jobs.php cannot reach the database.
+    // jobs.json is the same 831 occupations, including observed use.
+    const offlineJobs = function () {
+      if (jobSnapshot) return $.when(jobSnapshot);
+      return $.getJSON("jobs.json").done(function (rows) {
+        if (Array.isArray(rows)) jobSnapshot = rows;
+      });
+    };
+    const loadCategoryJobs = function (category) {
+      const done = $.Deferred();
+      const fromFile = function () {
+        offlineJobs().done(function () {
+          done.resolve((jobSnapshot || []).filter(function (row) {
+            return row.Category === category;
+          }));
+        }).fail(function () { done.reject(); });
+      };
+      $.getJSON(FEEDS + "jobs.php?field=" + encodeURIComponent(category))
+        .done(function (rows) {
+          if (hasObserved(rows)) done.resolve(rows);
+          else fromFile();
+        })
+        .fail(fromFile);
+      return done.promise();
     };
     const esc = function (value) {
       return String(value)
@@ -885,7 +919,7 @@
     const drill = function (category, highlight) {
       const mine = ++token;
       say("Loading " + category + "…");
-      $.getJSON(FEEDS + "jobs.php?field=" + encodeURIComponent(category))
+      loadCategoryJobs(category)
         .done(function (rows) {
           if (mine !== token || !Array.isArray(rows)) return;
           let fieldRow = null;
@@ -943,9 +977,22 @@
     };
     const ensureJobs = function () {
       if (allJobs) return $.when(allJobs);
-      return $.getJSON(FEEDS + "jobs.php").done(function (rows) {
-        if (Array.isArray(rows)) allJobs = rows;
-      });
+      const done = $.Deferred();
+      const fromFile = function () {
+        offlineJobs().done(function () {
+          allJobs = jobSnapshot || [];
+          done.resolve(allJobs);
+        }).fail(function () { done.reject(); });
+      };
+      $.getJSON(FEEDS + "jobs.php")
+        .done(function (rows) {
+          if (hasObserved(rows)) {
+            allJobs = rows;
+            done.resolve(allJobs);
+          } else fromFile();
+        })
+        .fail(fromFile);
+      return done.promise();
     };
     const showFields = function (names, message) {
       token += 1;

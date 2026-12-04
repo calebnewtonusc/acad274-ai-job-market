@@ -2,6 +2,13 @@
 // Shared helper for every feed: run one SELECT, answer with a JSON array.
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=utf-8");
+// A GitHub zip has no config.php (the password stays off the repo). Answer
+// JSON so the pages can fall back to site/jobs.json instead of a PHP fatal.
+if (!is_file(__DIR__ . "/config.php")) {
+    http_response_code(500);
+    echo json_encode(["error" => "db connection failed"]);
+    exit();
+}
 require __DIR__ . "/config.php";
 
 // iyaserver prints floats w every digit (30264.70000000000072...), so cap it

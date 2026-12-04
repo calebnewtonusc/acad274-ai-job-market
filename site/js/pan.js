@@ -1154,21 +1154,40 @@
     };
   };
 
+  const rowsHaveObserved = function (rows) {
+    return Array.isArray(rows) && rows.some(function (row) {
+      return row.ObservedExposure != null && row.ObservedExposure !== "";
+    });
+  };
+
   const loadJobs = async function (category) {
     try {
       const response = await fetch(
         "api/jobs.php?field=" + encodeURIComponent(category)
       );
-      const rows = await response.json();
-      if (Array.isArray(rows) && rows.length) return rows.map(normalize);
+      if (response.ok) {
+        const rows = await response.json();
+        if (rowsHaveObserved(rows)) return rows.map(normalize);
+      }
     } catch (error) {
-      /* snapshot below */
+      /* saved copy below */
     }
     if (!snapshot) {
-      const response = await fetch("pan-jobs.json");
-      snapshot = await response.json();
+      try {
+        const response = await fetch("jobs.json");
+        if (response.ok) snapshot = await response.json();
+      } catch (error) {
+        snapshot = null;
+      }
     }
-    return snapshot.filter(function (row) {
+    if (Array.isArray(snapshot) && snapshot.length && snapshot[0].Category) {
+      return snapshot.filter(function (row) {
+        return row.Category === category;
+      }).map(normalize);
+    }
+    const response = await fetch("pan-jobs.json");
+    const compact = await response.json();
+    return compact.filter(function (row) {
       return row.c === category;
     }).map(normalize);
   };

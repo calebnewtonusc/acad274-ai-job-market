@@ -9,6 +9,28 @@
   const LEVELS = ["Low", "Moderate", "High", "Very high"];
   let chart = null;
   let jobs = []; // rows for the field that's loaded
+  let jobSnapshot = null;
+
+  // GitHub zip has no config.php, so jobs.php fails. jobs.json is the same
+  // occupation list, shipped with the site.
+  const offlineJobs = function (field) {
+    const done = $.Deferred();
+    const finish = function () {
+      done.resolve((jobSnapshot || []).filter(function (row) {
+        return row.Category === field;
+      }));
+    };
+    if (jobSnapshot) finish();
+    else {
+      $.getJSON("jobs.json")
+        .done(function (rows) {
+          if (Array.isArray(rows)) jobSnapshot = rows;
+          finish();
+        })
+        .fail(function () { done.reject(); });
+    }
+    return done.promise();
+  };
 
   // Ellen's numbers are text and some have commas ("1,595.2"), so parse them here.
   const num = function (v) {
@@ -41,21 +63,27 @@
   // Loads one field's jobs from the feed, then redraws.
   const loadField = function (field) {
     $("#ex-status").text("Loading " + field + "...");
+    const drawRows = function (rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        jobs = [];
+        $("#ex-status").text("No jobs found for " + field + ".");
+        return;
+      }
+      jobs = rows;
+      $("#ex-status").text("");
+      redraw();
+    };
     $.getJSON(FEEDS + "jobs.php", { field: field })
       .done(function (rows) {
-        if (!Array.isArray(rows)) {
-          $("#ex-status").text("The jobs feed sent an error.");
-          return;
-        }
-        jobs = rows;
-        $("#ex-status").text("");
-        redraw();
+        if (Array.isArray(rows) && rows.length) drawRows(rows);
+        else offlineJobs(field).done(drawRows).fail(function () {
+          $("#ex-status").text("The job list could not be loaded.");
+        });
       })
       .fail(function () {
-        jobs = [];
-        $("#ex-status").text(
-          "The explorer needs the live jobs feed, which only runs on iyaserver.",
-        );
+        offlineJobs(field).done(drawRows).fail(function () {
+          $("#ex-status").text("The job list could not be loaded.");
+        });
       });
   };
 
