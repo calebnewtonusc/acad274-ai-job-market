@@ -32,7 +32,7 @@
   --line: #d8d4ca;
   --accent-soft: #ffe0cd;
   --line: #e2ddd2;
-  --shadow: 0 1px 2px rgba(27, 31, 36, 0.05), 0 8px 24px rgba(27, 31, 36, 0.06);
+  --shadow: 0 1px 2px rgba(194, 64, 12, 0.172), 0 8px 24px rgba(240, 121, 41, 0.338);
   /* AI exposure ramp, Low to Very high. Charts read these through getComputedStyle. */
   --lvl-low: #fed7aa;
   --lvl-moderate: #fb923c;
@@ -80,6 +80,10 @@ footer {
   max-width: none;
   margin: 0 auto;
   padding: 8px var(--page-edge);
+}
+
+main {
+  padding:20px;
 }
 
 /* Header and nav. Full-width orange bar, sampled from the Crisp sketch (#e2632c). */
@@ -164,7 +168,6 @@ h1 {
   line-height: 1.12;
   letter-spacing: 2px;
   margin: 24px 0 12px;
-  max-width: 22ch;
   color:#f66b26;
 }
 h2 {
@@ -181,6 +184,7 @@ h3 {
 p {
   margin: 0 0 14px;
   color:#562111;
+  font-size:14pt;
 }
 .lede {
   font-size: 1.15rem;
@@ -255,15 +259,14 @@ a:focus-visible {
   gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
-.stats {
-  margin: 24px 0;
-}
+
 .stat {
-  font-size: 2.4rem;
+  font-size: 40pt;
   font-weight: 800;
   color: var(--accent);
   line-height: 1;
   margin-bottom: 8px;
+  text-align:center;
 }
 .list {
   padding-left: 1.2em;
@@ -405,15 +408,15 @@ footer {
   color: var(--muted);
   font-size: 0.85rem;
   padding-bottom: 20px;
-  margin-top: 48px;
   border-top: 1px solid var(--line);
 }
 
 /* Home pan: categories in the skillet, jobs as bubbles after a click. */
 .pan-hero {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
+  width:auto;
+  margin-left:-20px;
+  margin-right:-20px;
+  margin-top:-20px;
   padding:40px;
   overflow: clip;
   background-color: #fffbfc;
@@ -776,13 +779,81 @@ footer {
 }
 .ex-headline { font-size: 1.15rem; color: var(--ink); margin-top: 1rem; }
 
-#intro {
-  background-color: white; 
-  width:100%; 
-  height:250px; 
-  padding-left:40px;
-  align-content:center;
+.columnContent {
+  display:flex;
+  flex-direction: column;
+  width:50%;
+  justify-content: center;
+  align-items:center;
 }
+.placeholder {
+  background-color: var(--line);
+  height:300px;
+  width:300px;
+}
+
+
 #title {
   font-size:60pt;
+}
+#section1 {
+  background-color: var(--muted); 
+  width:auto; 
+  height:400px;
+  margin-left:-20px;
+  margin-right:-20px;
+  padding:50px 200px;
+  align-content:center;
+  text-align:center;
+}
+#section2 {
+  width:auto; 
+  margin-left:-20px;
+  margin-right:-20px;
+  padding:90px 100px;
+  align-content:center;
+}
+#section3 {
+  background-color: var(--paper); 
+  width:auto; 
+  margin-left:-20px;
+  margin-right:-20px;
+  padding:50px 200px;
+  align-content:center;
+  height:500px;
+  display:flex;
+}
+#section4 {
+  background-color: var(--accent); 
+  width:auto; 
+  height:400px;
+  margin-left:-20px;
+  margin-right:-20px;
+  margin-bottom:-20px;
+  padding:70px 200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;
+  align-items:center;
+}
+#panbutton {
+  background-color:white;
+  color:var(--accent);
+  border:0;
+  border-radius:15px;
+  width:300px;
+  height:50px;
+  font-family: "Glacial Indifference", Helvetica, Arial, sans-serif;
+  font-weight:bold;
+  font-size:14pt;
+  letter-spacing: 3px;
+}
+#panbutton:hover {
+  cursor:pointer;
+}
+
+#indexmain {
+  background-image:url(../images/fire.jpeg);
+  background-size:100%;
+  background-attachment:fixed;
 }
