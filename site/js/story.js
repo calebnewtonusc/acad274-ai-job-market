@@ -178,7 +178,10 @@ $(function () {
         $stage
           .find(".story-q")
           .css({ opacity: 0, fontSize: "24px" })
-          .animate({ opacity: 1, fontSize: $(window).width() < 760 ? "30px" : "40px" }, 800);
+          .animate(
+            { opacity: 1, fontSize: $(window).width() < 760 ? "30px" : "40px" },
+            800,
+          );
       },
     },
     {
@@ -399,7 +402,13 @@ $(function () {
         const $cur = $stage.find(".story-cursor");
         const move = function ($to, ms) {
           const o = $to.position();
-          $cur.animate({ left: o.left + $to.outerWidth() - 8, top: o.top + $to.outerHeight() - 8 }, ms);
+          $cur.animate(
+            {
+              left: o.left + $to.outerWidth() - 8,
+              top: o.top + $to.outerHeight() - 8,
+            },
+            ms,
+          );
         };
         const setCut = function (cut) {
           const n = cut === "veryhigh" ? +h.VeryHigh : +h.High + +h.VeryHigh;
@@ -496,8 +505,13 @@ $(function () {
   const playAudio = function (i) {
     if (audio) audio.pause();
     audio = new Audio("audio/frame" + (i + 1) + ".mp3");
-    // No file yet, or the browser blocks it: the caption still carries the script.
-    audio.play().catch(function () {});
+    // No file yet, or the browser blocks sound until a click: the caption still
+    // carries the script, so say why in the console and keep the timeline going.
+    audio.play().catch(function (err) {
+      console.info(
+        "Narration for frame " + (i + 1) + " is not playing: " + err.name,
+      );
+    });
   };
 
   const show = function (i) {
