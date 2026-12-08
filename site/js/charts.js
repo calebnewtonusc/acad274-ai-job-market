@@ -4,6 +4,17 @@
 // Table 3 reads majors.php and the observed AI use columns read observed.php once
 // Ellen runs db/m3-imports.sql; until then they come from window.M2 (tools/build.py).
 // If a feed fails, the page falls back to the M2 snapshot so nothing breaks.
+//
+// The snapshots are saved JSON output of the same queries (Final Build rubric:
+// document the SQL behind any pasted JSON). Full views: db/views.sql and
+// db/m3-imports.sql.
+//   window.M2.exposure  SELECT * FROM exposure_summary   (exposure.php)
+//   window.M2.fields    SELECT * FROM field_summary      (fields.php)
+//   observed columns    SELECT * FROM exposure_observed; SELECT * FROM field_observed
+//                       (observed.php?by=exposure, ?by=field)
+//   window.M2.majors    SELECT * FROM major_summary      (majors.php)
+//   jobs.json           jobs.php with no field: every row of aijobs_categorized
+//                       LEFT JOIN observed_ai_use ON Occupation (api/jobs.php)
 (function () {
   "use strict";
   const FEEDS = "api/"; // feeds sit next to the pages on iyaserver
@@ -259,6 +270,9 @@
   ];
   const ACCENT = v("--accent");
   const SLATE = v("--series-2");
+  // Bars that aren't the point of the finding sit in the palest level color,
+  // so the ones the heading talks about are the only dark ones (2a and 3a).
+  const SOFT = v("--lvl-low");
   const MUTED = v("--muted");
   const money = function (n) {
     return "$" + Math.round(n).toLocaleString("en-US");
@@ -415,7 +429,14 @@
           data: fields.map(function (r) {
             return r.HighExposurePct;
           }),
-          backgroundColor: ACCENT,
+          // Finding 2: Tech and Engineering & Architecture are both rated almost
+          // all High or Very high, yet real use is 0.369 vs 0.038.
+          backgroundColor: fields.map(function (r) {
+            return r.Category === "Tech" ||
+              r.Category === "Engineering & Architecture"
+              ? ACCENT
+              : SOFT;
+          }),
           borderRadius: 4,
         },
       ],
@@ -585,9 +606,13 @@
               return r.UnemploymentRate;
             })
             .concat([overall.UnemploymentRate]),
+          // Finding 3: the two most exposed tech majors in the accent, the
+          // all-majors bar in slate, everything else pale.
           backgroundColor: top15
-            .map(function () {
-              return ACCENT;
+            .map(function (r) {
+              return /^Computer (Science|Engineering)$/.test(r.Major)
+                ? ACCENT
+                : SOFT;
             })
             .concat([SLATE]),
           borderRadius: 4,
