@@ -63,7 +63,14 @@ $(function () {
       .addClass("is-here")
       .attr("aria-current", "page");
     if (scroll) {
-      window.scrollTo({ top: $nav.offset().top - 8, behavior: "smooth" });
+      // The sub-nav is sticky, so its own offset is wherever it's stuck right
+      // now, and Next landed the reader at the bottom of the new tab. Scroll
+      // to the status line under the tabs instead, which never moves.
+      const $anchor = $("#data-status").length ? $("#data-status") : $nav;
+      window.scrollTo({
+        top: $anchor.offset().top - $nav.outerHeight() - 16,
+        behavior: "smooth",
+      });
     }
   };
 
