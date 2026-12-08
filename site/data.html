@@ -11,7 +11,7 @@
 			<a class="brand" href="index.html"><img class="brand-logo" src="images/crisp-logo.png" alt="Crisp" /></a>
 			<nav>
 				<a href="index.html">Home</a>
-        <a class="current" href="data.html">Data</a>
+				<a class="current" href="data.html">Data</a>
 				<a href="narrative.html">Narrative</a>
 				<a href="resources.html">Resources</a>
 			</nav>
@@ -19,16 +19,25 @@
     <main>
       <h1>Our Findings</h1>
       <p class="lede">
-        How does AI exposure affect the various aspects of careers? We did research to discover correlations and how different factors relate to and affect each other. 
+        Three findings, strongest first. Each one puts two datasets side by side
+        that you won't find together anywhere else: the AI exposure rating for
+        831 US occupations, Anthropic's record of how people actually use AI on
+        those jobs, and how recent grads in 73 majors are doing. Jump to any
+        finding, or skip to the explorer and check your own field.
       </p>
+      <nav class="subnav" aria-label="Findings on this page">
+        <a href="#t1"><span>1</span>Prediction vs real use</a>
+        <a href="#t2"><span>2</span>Same rating, different fields</a>
+        <a href="#t3"><span>3</span>Recent grads</a>
+        <a href="#explore"><span>Try it</span>Explore your field</a>
+      </nav>
       <p class="sub" id="data-status">Loading data...</p>
 
       <!-- ============ TABLE 1 ============ -->
       <section class="section-head" id="t1">
-        <p class="kicker">Table 1</p>
+        <p class="kicker">Finding 1, Table 1</p>
         <h2>
-          By AI exposure level: does the rating line up with growth, pay and
-          real use?
+          Real AI use only jumps at the very top of the exposure rating
         </h2>
         <p>
           Occupations rated High and Very high pay more on average than Low and Moderate ones, and no level is projected to shrink on average. Observed use stays at 0.060 or below from Low through High, then jumps to 0.241 at Very high.
@@ -84,8 +93,8 @@
 
       <!-- ============ TABLE 2 ============ -->
       <section class="section-head" id="t2">
-        <p class="kicker">Table 2</p>
-        <h2>By job field: where the prediction and real use split</h2>
+        <p class="kicker">Finding 2, Table 2</p>
+        <h2>Fields with the same rating see very different real use</h2>
         <p>
           Engineering and Architecture has 97.2% of its occupations rated High
           or Very high but an average observed use of 0.038. Tech is rated the
@@ -162,22 +171,22 @@
         </div>
         <div id="c2c-job" hidden></div>
         <p class="chart-note">
-          Caleb's 13b bubble chart is the same idea and could replace this one;
-          it averages observed use weighted by employment over joined
-          occupations only, so its numbers differ slightly from this table (Tech
-          33.2% there, 0.369 here).
+          Bubble size is 2025 employment. Observed use is the simple average
+          over each field's occupations, the same as Table 2.
         </p>
       </div>
 
       <!-- ============ TABLE 3 ============ -->
       <section class="section-head" id="t3">
-        <p class="kicker">Table 3</p>
-        <h2>By college major: how recent grads are doing</h2>
+        <p class="kicker">Finding 3, Table 3</p>
+        <h2>Recent grads in the most exposed tech majors are out of work more often</h2>
         <p>
           Recent grads aged 22 to 27. Computer Science (7.0%) and Computer
           Engineering (7.8%) sit near the top of the unemployment list, while
-          their underemployment is among the lowest. The mapped-field column is
-          our own call and still needs a group check.
+          their underemployment is among the lowest. This doesn't prove AI caused
+          it. The mapped field column is our own mapping from each major to one
+          of the 21 job fields, so you can compare a major with its field in
+          Table 2.
         </p>
       </section>
       <!-- TABLE:majors -->
@@ -331,12 +340,10 @@
 
     </main>
     <footer>
-      ACAD 274, Fall 2026, Group 1. Sources: Ellen's occupation dataset
-      (ellenjun_aijobs), Anthropic Economic Index job exposure (CC-BY), NY Fed
-      Labor Market for Recent College Graduates. Full list on the
-      <a href="resources.html">Resources</a> page.
+      ACAD 274, Fall 2026, Group 1: Caleb Newton, Keanna Bantay, Mikayla Wang,
+      Jerry Wu, Ellen Jung. Every source is listed on the <a href="resources.html">Resources</a> page.
       <br>
-		  Disclosure: AI was used to assist in the organization and creation of this website. However, the data and code has been reviewed and revised by humans.
+      Disclosure: AI was used to assist in the organization and creation of this website. However, the data and code have been reviewed and revised by humans.
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
