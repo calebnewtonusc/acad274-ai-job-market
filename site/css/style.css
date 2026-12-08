@@ -55,7 +55,7 @@ nav a { color: var(--ink); text-decoration: none; margin-right: 16px; border-bot
 nav a:hover, nav a.current { border-bottom-color: var(--accent); }
 table { border-collapse: collapse; width: 100%; background: #fff; }
 th { background: var(--ink); color: #fff; text-align: left; }
-th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
 tr:hover td { background: #fff7ed; }
 .stat { font-size: 2.5rem; font-weight: 700; color: var(--accent); }
 
@@ -192,10 +192,10 @@ h2 {
 }
 h3 {
   font-size: 1.05rem;
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color:#562111;
   font-size:14pt;
 }
@@ -323,7 +323,7 @@ a:focus-visible {
 .chart-note {
   font-size: 0.85rem;
   color: var(--muted);
-  margin: 10px 0 0;
+  margin: 12px 0 0;
 }
 .c2c-tools {
   display: flex;
@@ -369,7 +369,7 @@ a:focus-visible {
   transform: scale(0.94);
 }
 #c2c-job {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 #c2c-job[hidden] {
   display: none;
@@ -422,7 +422,7 @@ hr {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 .resources .type {
   display: inline-block;
@@ -1591,4 +1591,41 @@ footer {
     grid-template-columns: 1fr;
     gap: 4px;
   }
+}
+
+/* Phones: a job opened inside a zoomed pan piece only had the piece's
+   outline to draw in (about 300px tall at 390 wide), so its numbers were
+   cut off and the All jobs button could not be tapped. On a narrow screen
+   the open job gets the whole stage instead: no piece outline, a taller
+   stage, and the detail laid out as a normal block under All categories. */
+@media (max-width: 760px) {
+  .pan-stage:has(.bubble-layer.is-job) {
+    min-height: 620px;
+  }
+  .bubble-layer.is-job {
+    clip-path: none !important;
+    overflow-y: auto;
+  }
+  .bubble-layer.is-job .pan-back {
+    left: 12px !important;
+    top: 12px !important;
+  }
+  .bubble-layer.is-job .bubble-detail {
+    left: 12px !important;
+    right: 12px;
+    top: 64px !important;
+    width: auto !important;
+  }
+}
+
+/* Unslop: every figure lines up digit for digit (tables, stat cards, the job
+   board and the walkthrough numbers). */
+td,
+.stat,
+.job-value,
+.story-field,
+.story-grad-bar b,
+.story-card,
+.ex-headline {
+  font-variant-numeric: tabular-nums;
 }
