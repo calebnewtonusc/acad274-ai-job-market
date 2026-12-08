@@ -1184,3 +1184,36 @@ footer {
   background-position-x: center;
   background-attachment:fixed;
 }
+
+/* Data page tabs (js/tabs.js). The first section in a panel needs no top
+   rule, since the sub-nav sits right above it. */
+.tab-panel > .section-head:first-child {
+  margin-top: 24px;
+}
+.tab-panel[hidden] {
+  display: none;
+}
+.tab-next {
+  margin: 32px 0 8px;
+  text-align: right;
+  font-weight: 700;
+}
+/* The sub-nav is a <nav>, so the header nav hover rule (white text, white
+   underline) would leak into it. Keep the tabs in ink. */
+.subnav a:hover,
+.subnav a:focus-visible,
+.subnav a.is-here {
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  /* One swipeable row on a phone instead of four rows of sticky tabs. */
+  .subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
