@@ -1054,6 +1054,59 @@ footer {
   font-weight: 700;
 }
 
+/* Clickable citations (js/cite.js). A small numbered button after the claim;
+   a click opens the source right under it. currentColor keeps it readable on
+   the dark home sections and the light data page. */
+.cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 4px;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: super;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.cite:hover,
+.cite:focus-visible,
+.cite[aria-expanded="true"] {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2);
+}
+.cite-note {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: #fff7f0;
+  color: var(--ink);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+}
+.cite-note[hidden] {
+  display: none;
+}
+.method {
+  margin-top: 16px;
+}
+.method code {
+  white-space: nowrap;
+}
+
 /* Phones. The home sections had 200px side padding and fixed heights, so at
    390 wide the text ran one word per line and the page scrolled sideways. */
 @media (max-width: 760px) {

@@ -30,6 +30,7 @@
         <a href="#t2"><span>2</span>Same rating, different fields</a>
         <a href="#t3"><span>3</span>Recent grads</a>
         <a href="#explore"><span>Try it</span>Explore your field</a>
+        <a href="#method">How we built this</a>
       </nav>
       <p class="sub" id="data-status">Loading data...</p>
 
@@ -40,7 +41,7 @@
           Real AI use only jumps at the very top of the exposure rating
         </h2>
         <p>
-          Occupations rated High and Very high pay more on average than Low and Moderate ones, and no level is projected to shrink on average. Observed use stays at 0.060 or below from Low through High, then jumps to 0.241 at Very high.
+          Occupations rated High and Very high pay more on average than Low and Moderate ones, and no level is projected to shrink on average.<button type="button" class="cite" data-cite="projections"></button> Observed use stays at 0.060 or below from Low through High, then jumps to 0.241 at Very high.<button type="button" class="cite" data-cite="anthropic"></button><button type="button" class="cite" data-cite="q1"></button>
         </p>
       </section>
       <!-- TABLE:exposure -->
@@ -98,7 +99,7 @@
         <p>
           Engineering and Architecture has 97.2% of its occupations rated High
           or Very high but an average observed use of 0.038. Tech is rated the
-          same and sits at 0.369.
+          same and sits at 0.369.<button type="button" class="cite" data-cite="exposure"></button><button type="button" class="cite" data-cite="q2"></button>
         </p>
       </section>
       <!-- TABLE:fields -->
@@ -183,7 +184,7 @@
         <p>
           Recent grads aged 22 to 27. Computer Science (7.0%) and Computer
           Engineering (7.8%) sit near the top of the unemployment list, while
-          their underemployment is among the lowest. This doesn't prove AI caused
+          their underemployment is among the lowest.<button type="button" class="cite" data-cite="nyfed"></button><button type="button" class="cite" data-cite="q3"></button> This doesn't prove AI caused
           it. The mapped field column is our own mapping from each major to one
           of the 21 job fields, so you can compare a major with its field in
           Table 2.
@@ -338,6 +339,48 @@
         <p class="sub">Shows the 15 biggest jobs in the field by 2025 employment. Projected change is 2025 to 2035, from Ellen's occupation dataset.</p>
       </div>
 
+      <!-- ============ METHOD AND LIMITS ============ -->
+      <section class="section-head" id="method">
+        <p class="kicker">How we built this</p>
+        <h2>Where the numbers come from, and what they can't tell you</h2>
+        <p>
+          Every table and chart on this page is a query on our own MySQL
+          database, <code>ellenjun_aijobs</code> on iyaserver. A php feed runs
+          the query and sends it to the page as JSON, and jQuery builds the
+          table or chart from it. If the server can't be reached, the page uses
+          a saved copy of the same JSON, so nothing breaks.
+        </p>
+      </section>
+      <div class="grid method">
+        <div class="card">
+          <h3>Three datasets in one database</h3>
+          <ul class="list">
+            <li><code>aijobs_categorized</code>: 831 US occupations with BLS employment projections, median wage and the AI exposure rating.</li>
+            <li><code>observed_ai_use</code>: Anthropic's observed AI use score for each occupation, matched to ours occupation by occupation.</li>
+            <li><code>grad_outcomes</code>: the NY Fed's 73 majors, each mapped to one of our 21 job fields.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>The views behind each finding</h3>
+          <ul class="list">
+            <li>Finding 1: <code>exposure_summary</code> and <code>exposure_observed</code>, grouped by exposure level (<a href="api/exposure.php">exposure.php</a>, <a href="api/observed.php?by=exposure">observed.php</a>).</li>
+            <li>Finding 2: <code>field_summary</code> and <code>field_observed</code>, grouped by job field (<a href="api/fields.php">fields.php</a>).</li>
+            <li>Finding 3: <code>major_summary</code>, which joins each major to its field's exposure share (<a href="api/majors.php">majors.php</a>).</li>
+            <li>The explorer and the pan: <code>jobs.php?field=</code>, every job in one field.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What this can't prove</h3>
+          <ul class="list">
+            <li>The exposure rating is relative. Its four levels hold 213, 206, 206 and 206 occupations, so Low means low compared to other jobs, not zero.</li>
+            <li>Exposure is not job loss. A high rating means AI could do many of a job's tasks. No level is projected to shrink on average.</li>
+            <li>Observed use is one company's view. It comes from Claude conversations, not every AI tool.</li>
+            <li>Employment numbers are projections, and averages count every occupation once, so a small job weighs as much as a big one.</li>
+            <li>The major to field mapping is ours, and the grad numbers show a pattern, not a cause.</li>
+          </ul>
+        </div>
+      </div>
+
     </main>
     <footer>
       ACAD 274, Fall 2026, Group 1: Caleb Newton, Keanna Bantay, Mikayla Wang,
@@ -350,5 +393,6 @@
     <script src="js/m2-data.js"></script>
     <script src="js/charts.js"></script>
     <script src="js/explore.js"></script>
+    <script src="js/cite.js"></script>
   </body>
 </html>
