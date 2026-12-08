@@ -27,24 +27,50 @@ From `docs/user-testing.md`, where each M3 tester's words and the action items l
 Premise: [NEED: group sign-off. Current home page version: "Which jobs AI was
 predicted to touch, and which ones it actually is."]
 
-Three core assertions (the home page's three stat cards are the current candidates):
+Three core assertions, strongest first. The data page now leads with these as
+Finding 1, 2 and 3, with a sub-nav at the top so each one is a click away instead of
+one long scroll (Dent, 12/8 office hours):
 
-1. Real AI use is concentrated at the very top of the exposure scale. Occupations rated
+1. Real AI use only jumps at the very top of the exposure rating. Occupations rated
    Very high average 0.241 observed use, against 0.060 one step down at High.
    Source: Anthropic Economic Index joined to Ellen's 831 occupations.
    URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t1
-2. Exposed jobs aren't projected to shrink. Every exposure level averages positive
-   projected growth 2025 to 2035 (Low +0.2%, Moderate +2.8%, High +3.4%, Very high
-   +2.0%). URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t1
-3. Recent CS grads are struggling more than average: 7.0% unemployment against 4.2%
-   for all majors (NY Fed). URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t3
+2. Fields with the same rating see very different real use. Engineering & Architecture
+   (97.2% rated High or Very high) averages 0.038 observed use; Tech (100%) averages
+   0.369. URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t2
+3. Recent grads in the most exposed tech majors are out of work more often: Computer
+   Engineering 7.8% and Computer Science 7.0% unemployment against 4.2% for all majors
+   (NY Fed). URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t3
 
-[NEED: group decides whether these are the final three]
+Supporting fact for 1: no exposure level is projected to shrink on average 2025 to 2035
+(Low +0.2%, Moderate +2.8%, High +3.4%, Very high +2.0%), so exposure is not loss.
+
+[NEED: group sign-off on this order]
 
 ## 4. Narrative explanation and link
 
-[NEED: Mikayla's storyboards become this. Describe each step: what the user sees,
-what they click or hover, what animates, timings.] URL: [NEED]
+The narrative and the interactive visualizations are two different things on this site.
+The narrative is the one scripted sequence that leads a first-time visitor through our
+argument in a fixed order. The interactive visualizations (section 5) are tools the
+user drives to test the argument on their own field.
+
+The narrative: a timed, narrated walkthrough on the Narrative page, seven frames, about
+80 seconds, built from Mikayla's storyboards and Caleb's recording script, recorded by
+Mikayla and built by Jerry.
+
+1. Title card (0:00 to 0:05): the question fades in. Start begins the sequence.
+2. The prediction (0:05 to 0:17): bars grow for the four exposure levels.
+3. The reality (0:17 to 0:31): the same bars morph to observed AI use; 0.241 vs 0.060
+   is called out.
+4. The split by field (0:31 to 0:47): Tech and Engineering & Architecture highlighted,
+   0.369 vs 0.038.
+5. Recent grads (0:47 to 0:59): Computer Engineering, Computer Science and all-majors
+   unemployment bars grow one at a time.
+6. Your turn (0:59 to 1:14): a demo cursor picks a field and a cutoff in the explorer.
+7. End card (1:14 to 1:20): the three findings, with Replay and Explore the data.
+
+URL: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/narrative.html
+[NEED: Jerry, confirm the frame timings and controls match what you built]
 
 ## 5. Interactive visualization summary and link
 
@@ -60,7 +86,19 @@ Field explorer, on the data page: https://calebnew.webdev.iyaserver.com/acad274/
 - Example: in Engineering & Architecture, "High and up" marks 35 of 36 jobs as
   exposed (+4.7% vs +2.6%). "Very high only" drops that to 11 (+5.0% vs +4.5%).
 
-[NEED: any other interactive pieces the group builds]
+Frying pan, on the home page: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/index.html#pan-heading
+
+- Each piece of the pan is one of the 21 job fields, sized by 2025 employment
+  (fields.php). Clicking a piece zooms the pan into that field and fills it with one
+  bubble per job (jobs.php?field=). Clicking a bubble opens that job's live numbers:
+  employment, projected change, median wage, exposure rating and observed AI use.
+  All categories brings the user back.
+
+Chart 2c, on the data page: https://calebnew.webdev.iyaserver.com/acad274/ai-jobs/data.html#t2
+
+- A bubble chart of predicted exposure against observed AI use, one bubble per field.
+  Typing in the search box finds a field or job; clicking a field redraws the chart
+  with that field's jobs on the same axes, and All fields goes back.
 
 ## 6. Core back end database
 
