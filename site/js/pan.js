@@ -1330,9 +1330,14 @@
   detail.addEventListener("click", function (event) {
     if (event.target.closest(".job-back")) closeJob();
   });
+  // Setting location.hash to "" made the browser jump to the top of the page,
+  // so All categories threw the reader back above the hero. pushState clears
+  // the hash without scrolling, and Back still reopens the category.
   document.getElementById("pan-back").addEventListener("click", function () {
-    if (location.hash) location.hash = "";
-    else showPan();
+    if (location.hash) {
+      history.pushState(null, "", location.pathname + location.search);
+    }
+    showPan();
   });
   window.addEventListener("hashchange", sync);
   let resizeTick = 0;
