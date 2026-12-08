@@ -54,9 +54,14 @@ The narrative is the one scripted sequence that leads a first-time visitor throu
 argument in a fixed order. The interactive visualizations (section 5) are tools the
 user drives to test the argument on their own field.
 
-The narrative: a timed, narrated walkthrough on the Narrative page, seven frames, about
-80 seconds, built from Mikayla's storyboards and Caleb's recording script, recorded by
-Mikayla and built by Jerry.
+The narrative: a timed walkthrough at the top of the Narrative page, seven frames, about
+80 seconds, built from Mikayla's storyboards with Caleb's recording script as the caption
+under every frame. It starts on its own after 5 seconds (or on Start); Back, Pause, Next,
+the seven frame dots and the arrow keys move through it. Each frame plays its narration
+from `site/audio/frame1.mp3` to `frame7.mp3` once Mikayla's recordings are in. Built with
+jQuery `animate()`, `fadeIn`, `delay` and a chained `setTimeout` timeline, and Chart.js
+`update()` for the bar morph, all reading the same php feeds as the Data page.
+[NEED: Jerry, if you ship your own version instead, update this section]
 
 1. Title card (0:00 to 0:05): the question fades in. Start begins the sequence.
 2. The prediction (0:05 to 0:17): bars grow for the four exposure levels.

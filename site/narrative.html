@@ -17,17 +17,40 @@
       </nav>
     </header>
     <main>
-      <h1>Brief Walkthrough</h1>
+      <h1>The walkthrough</h1>
       <p class="lede">
-        This page will play an 80-second timed, scripted sequence that walks a first-time
-        visitor through our claim: the AI exposure rating says which jobs AI
-        could do, and real use shows a different picture. For now it lays out
-        the full scenario and every step of the sequence, frame by frame.
+        Our argument in seven frames and about 80 seconds: what the AI exposure
+        rating predicts, what real use shows, and where that leaves recent grads.
+        It plays on its own. Back, Pause and Next are under the stage, and the
+        arrow keys work too.
       </p>
-      <p>
-        <a class="ui-press" href="https://docs.google.com/document/d/17poJwDXXgr6mnzvVpZAdVCwFtmQlQpB2uF5MPA_Ufp8/edit" target="_blank">Open the storyboard doc</a>
-        (sketches, timings, text and interactions for each frame).
-      </p>
+
+      <section class="story" id="story" aria-label="Scripted walkthrough">
+        <div class="story-stage" id="story-stage" aria-live="polite"></div>
+        <div class="story-start">
+          <button type="button" id="story-start" disabled>Loading the data</button>
+        </div>
+        <div class="story-progress" id="story-progress"><i></i></div>
+        <p class="story-caption" id="story-caption"></p>
+        <div class="story-controls">
+          <button type="button" class="story-small" id="story-back">Back</button>
+          <button type="button" class="story-small" id="story-pause" aria-pressed="true">Play</button>
+          <button type="button" class="story-small" id="story-next">Next</button>
+          <span class="story-dots" id="story-dots"></span>
+          <span class="story-count" id="story-count"></span>
+        </div>
+      </section>
+
+      <section class="section-head">
+        <p class="kicker">How we planned it</p>
+        <h2>The storyboard behind the walkthrough</h2>
+        <p>
+          Each frame above follows this plan: what's on screen, the text, the
+          animation and the interaction.
+          <a class="ui-press" href="https://docs.google.com/document/d/17poJwDXXgr6mnzvVpZAdVCwFtmQlQpB2uF5MPA_Ufp8/edit" target="_blank">Open the storyboard doc</a>
+          for the hand-drawn sketches.
+        </p>
+      </section>
 
       <section class="section-head">
         <p class="kicker">The scenario</p>
@@ -132,11 +155,13 @@
       </div>
 
       <section class="section-head" id="interactive">
-        <p class="kicker">For M3 and M4</p>
-        <h2>Interactive ideas</h2>
+        <p class="kicker">From our M3 sketches</p>
+        <h2>Interactive ideas, and what became of them</h2>
         <p>
-          Brainstorm only, nothing committed yet. Each one reads a feed we
-          already have.
+          Picking a field, drilling from a field into its jobs and choosing what
+          counts as exposed became the field explorer and chart 2c on the
+          <a href="data.html">Data</a> page and the frying pan on Home. The
+          weighting toggle and the education filters didn't make the final build.
         </p>
       </section>
       <div class="grid">
@@ -202,5 +227,8 @@
       <br>
       Disclosure: AI was used to assist in the organization and creation of this website. However, the data and code have been reviewed and revised by humans.
     </footer>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="js/story.js"></script>
   </body>
 </html>
