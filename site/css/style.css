@@ -258,6 +258,11 @@ a:focus-visible {
   /* Makes all cards in a grid row equal height and stacks content vertically */
   display: flex;
   flex-direction: column;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-10px); 
 }
 
 .storyboard {
@@ -484,7 +489,6 @@ footer {
 /* Home pan: categories in the skillet, jobs as bubbles after a click. */
 .pan-hero {
   width:auto;
-  margin-top:-20px;
   padding:40px;
   overflow: clip;
   background-color: #fffbfc;
@@ -929,13 +933,33 @@ footer {
   height:300px;
   width:300px;
 }
-
 .homesection {
   margin-left:-60px;
   margin-right:-60px;
 }
+.openingtext {
+  color:white;
+  font-size:14pt;
+  letter-spacing:4px;
+}
+.whiteline {
+  border:0;
+  border-top: white 1px solid;
+}
+
 #title {
-  font-size:60pt;
+  font-size:70pt;
+}
+#section0 {
+  background-color: rgba(0, 0, 0, 0.617); 
+  width:auto; 
+  height:90vh;
+  padding:20px 200px;
+  align-content:center;
+  margin-top:-20px;
+  text-align:center;
+  backdrop-filter:blur(7px);
+
 }
 #section1 {
   background-color: var(--muted); 
@@ -946,12 +970,13 @@ footer {
   text-align:center;
 }
 #section2 {
+  background-color: var(--paper); 
   width:auto; 
   padding:90px 100px;
   align-content:center;
 }
 #section3 {
-  background-color: var(--paper); 
+  background-color: white; 
   width:auto; 
   padding:50px 200px;
   align-content:center;
@@ -990,7 +1015,8 @@ footer {
   transform: translateY(-10px); 
 }
 #indexmain {
-  background-image:url(../images/fire.jpeg);
-  background-size:100%;
+  background-image:url(../images/fire.gif);
+  background-size:102%;
+  background-position-x: center;
   background-attachment:fixed;
 }
