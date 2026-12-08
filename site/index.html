@@ -16,7 +16,8 @@
 		<header class="site-header">
 			<a class="brand" href="index.html"><img class="brand-logo" src="images/crisp-logo.png" alt="Crisp" /></a>
 			<nav>
-				<a class="current" href="index.html">Home</a><a href="data.html">Data</a>
+				<a class="current" href="index.html">Home</a>
+				<a href="data.html">Data</a>
 				<a href="narrative.html">Narrative</a>
 				<a href="resources.html">Resources</a>
 			</nav>
@@ -29,7 +30,7 @@
 				<br>
 				<hr class="whiteline" width="200px">
 				<br>
-				<p class="openingtext">Have you ever wondered how the growing impact of AI would affect your field in the future? Don't worry; Crisp is here to help you.</p>
+				<p class="openingtext">Have you ever wondered how AI will affect your field? Crisp puts the prediction next to how people actually use AI on each job, so you can see for yourself.</p>
 			</section>
 			<section class="pan-hero homesection" aria-labelledby="pan-heading">
 				<h2 id="pan-heading">Pick a category</h2>
@@ -63,9 +64,9 @@
 				<h1 style="color:white">So... what exactly is Crisp?</h1>
 				<br>
 				<p style="color:white;font-size:17pt;">
-				Crisp combines a government-style AI exposure rating for 831 US occupations
+				Crisp combines a government-style AI exposure rating for 831 US occupations<button type="button" class="cite" data-cite="exposure"></button>
 				with Anthropic's record of how people really use Claude on each job's
-				tasks, plus how recent grads in 73 majors are doing. A student picking a
+				tasks<button type="button" class="cite" data-cite="anthropic"></button>, plus how recent grads in 73 majors are doing<button type="button" class="cite" data-cite="nyfed"></button>. A student picking a
 				major or a first job can see the differences and similarities between the prediction and actual use.
 				</p>
 			</section>
@@ -79,22 +80,24 @@
 						Average observed AI use for occupations rated
 						<strong>Very high</strong> exposure, against those rated
 						<strong>High</strong>. One step down the rating, real use drops
-						about fourfold.
+						about fourfold.<button type="button" class="cite" data-cite="anthropic"></button>
 					</p>
 					<p class="sub">
 						Anthropic Economic Index, 0 to 1 scale, 190 and 180 joined occupations.
 					</p>
+					<a class="card-link ui-press" href="data.html#t1">See finding 1</a>
 				</div>
 				<div class="card">
 					<div class="stat">7.0%</div>
 					<br>
 					<p>
 						Unemployment for recent Computer Science grads (ages 22 to 27),
-						against 4.2% for all majors. Computer Engineering is 7.8%.
+						against 4.2% for all majors. Computer Engineering is 7.8%.<button type="button" class="cite" data-cite="nyfed"></button>
 					</p>
 					<p class="sub">
 						NY Fed, The Labor Market for Recent College Graduates.
 					</p>
+					<a class="card-link ui-press" href="data.html#t3">See finding 3</a>
 				</div>
 				<div class="card">
 					<div class="stat">16%</div>
@@ -108,6 +111,7 @@
 						Lumina Foundation and Gallup, 2026 State of Higher Education Study,
 						fielded Oct 2025.
 					</p>
+					<a class="card-link ui-press" href="resources.html">See the survey</a>
 				</div>
 			</section>
 
@@ -116,11 +120,11 @@
 					<h1>How has AI actually affected the job market?</h1>
 					<br>
 					<p>
-					As popular media portrays the situation, it often seems as if AI will take over the job market and leave disaster in this wake. But, for the most part, this is exaggerated. With Crisp, you can see the real future impact that AI will have on your major or field of interest.
+					As popular media portrays it, AI is about to take over the job market and leave disaster in its wake. Our data shows a more uneven picture: the jobs rated most exposed to AI are not always the ones where people actually use it, and fields with the same rating see very different real use. With Crisp, you can check where your own major or field lands.
 					</p>
 				</div>
 				<div class="columnContent">
-					<img src="images/frustrated-developer.jpg" width="80%" style="border-radius:20px;">
+					<img src="images/frustrated-developer.jpg" width="80%" style="border-radius:20px;" alt="A frustrated developer at a laptop">
 				</div>
 			</section>
 
@@ -128,10 +132,7 @@
 				<p style="color:white;text-align:center;font-size:20pt">
 					Sound interesting? Try it out and select your job on the frying pan above.
 				</p>
-				<a href="#pan-heading"><button id="panbutton">
-					LET'S GO
-				</button>
-				</a>
+				<a id="panbutton" href="#pan-heading">Let's go</a>
 			</section>
 
 
@@ -199,10 +200,12 @@
 		</main>
 		<footer>
 		ACAD 274, Fall 2026, Group 1: Caleb Newton, Keanna Bantay, Mikayla Wang,
-		Jerry Wu, Ellen Jung. Alpha build for Milestone 3.
+		Jerry Wu, Ellen Jung. Every source is listed on the <a href="resources.html">Resources</a> page.
 		<br>
-		Disclosure: AI was used to assist in the organization and creation of this website. However, the data and code has been reviewed and revised by humans.
+		Disclosure: AI was used to assist in the organization and creation of this website. However, the data and code have been reviewed and revised by humans.
 		</footer>
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+		<script src="js/cite.js"></script>
 		<script src="js/pan.js"></script>
 	</body>
 </html>

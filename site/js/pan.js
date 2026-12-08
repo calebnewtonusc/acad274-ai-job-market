@@ -103,6 +103,21 @@
         circle.y + Math.sin(angle) * reach,
       ]);
     }
+    // Labels sit on the middle of the piece as drawn, not the seed circle,
+    // so a piece its neighbours cut into still shows its whole name.
+    let sumX = 0;
+    let sumY = 0;
+    pts.forEach(function (pt) {
+      sumX += pt[0];
+      sumY += pt[1];
+    });
+    circle.lx = sumX / pts.length;
+    circle.ly = sumY / pts.length;
+    circle.lr = pts.reduce(function (best, pt) {
+      const dx = pt[0] - circle.lx;
+      const dy = pt[1] - circle.ly;
+      return Math.min(best, Math.sqrt(dx * dx + dy * dy));
+    }, Infinity);
     let d = "";
     for (let i = 0; i < pts.length; i++) {
       const curr = pts[i];
@@ -154,8 +169,10 @@
       for (let p = 0; p < placed.length; p++) {
         const other = placed[p];
         const dist = other.r + circle.r + gap;
-        for (let k = 0; k < 24; k++) {
-          const angle = (k / 24) * Math.PI * 2 + circle.seed;
+        // 24 tries per neighbour missed the gaps the 5 smallest pieces fit in
+        // with the live numbers, so every factor failed. 72 finds them.
+        for (let k = 0; k < 72; k++) {
+          const angle = (k / 72) * Math.PI * 2 + circle.seed;
           const x = other.x + Math.cos(angle) * dist;
           const y = other.y + Math.sin(angle) * dist;
           if (!hits(x, y, circle.r)) {
@@ -243,9 +260,24 @@
         high = mid;
       }
     }
+    // If no factor fits every piece, the ones left over had no x and y, drew
+    // as NaN and vanished from the pan. Keep shrinking until all of them fit;
+    // the grow step below scales the cluster back up to fill the pan.
+    let factor = 0.4;
+    while (!circles && factor > 0.05) {
+      const trial = makeCircles(factor);
+      if (packInPan(trial)) circles = trial;
+      factor -= 0.05;
+    }
     if (!circles) {
-      circles = makeCircles(0.45);
+      circles = makeCircles(0.1);
       packInPan(circles);
+      circles.forEach(function (circle, i) {
+        if (circle.x == null) {
+          circle.x = CX + Math.cos(i) * (FOOD_R * 0.5);
+          circle.y = CY + Math.sin(i) * (FOOD_R * 0.5);
+        }
+      });
     }
     // Scale the packed cluster until the pieces fill the pan.
     let edge = 1;
@@ -313,15 +345,16 @@
       group.appendChild(clip);
       group.appendChild(shape);
 
-      let fontSize = Math.min(26, Math.max(12, circle.r * 0.28));
+      const labelR = Math.min(circle.r, circle.lr * 1.15);
+      let fontSize = Math.min(26, Math.max(12, labelR * 0.28));
       const charsFor = function (size) {
-        return Math.max(6, Math.floor((circle.r * 1.55) / (size * 0.5)));
+        return Math.max(6, Math.floor((labelR * 1.55) / (size * 0.5)));
       };
       let lines = wrapName(name, charsFor(fontSize));
       while (
         (lines.length > 3 ||
           lines.some(function (line) {
-            return line.length * fontSize * 0.52 > circle.r * 1.6;
+            return line.length * fontSize * 0.52 > labelR * 1.6;
           })) &&
         fontSize > 10
       ) {
@@ -330,8 +363,8 @@
       }
       const text = el("text", {
         class: "seg-label",
-        x: circle.x.toFixed(1),
-        y: circle.y.toFixed(1),
+        x: circle.lx.toFixed(1),
+        y: circle.ly.toFixed(1),
         fill: inkFor(circle.fill),
         "text-anchor": "middle",
         "dominant-baseline": "middle",
@@ -342,8 +375,8 @@
       const start = -((lines.length - 1) * lineHeight) / 2;
       lines.forEach(function (line, index) {
         const tspan = el("tspan", {
-          x: circle.x.toFixed(1),
-          y: (circle.y + start + index * lineHeight).toFixed(1),
+          x: circle.lx.toFixed(1),
+          y: (circle.ly + start + index * lineHeight).toFixed(1),
         });
         tspan.textContent = line;
         text.appendChild(tspan);
