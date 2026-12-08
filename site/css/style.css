@@ -37,7 +37,8 @@
   --line: #d8d4ca;
   --accent-soft: #ffe0cd;
   --line: #e2ddd2;
-  --shadow: 0 1px 2px rgba(194, 64, 12, 0.172), 0 8px 24px rgba(240, 121, 41, 0.338);
+  /* Neutral, soft shadow. The orange one read as a glow on every card. */
+  --shadow: 0 1px 2px rgba(86, 33, 17, 0.08), 0 8px 20px rgba(86, 33, 17, 0.08);
   /* AI exposure ramp, Low to Very high. Charts read these through getComputedStyle. */
   --lvl-low: #fed7aa;
   --lvl-moderate: #fb923c;
@@ -79,7 +80,6 @@ body {
   );
   background-size: 240% 240%;
   background-attachment: fixed;
-  animation: gradient-flow 32s ease-in-out infinite;
 }
 
 @keyframes gradient-flow {
@@ -132,11 +132,7 @@ main {
 }
 .brand:hover,
 .brand:focus-visible {
-  transform: scale(1.04);
-}
-.brand:active {
-  transform: scale(0.97);
-  transition-duration: 0.08s;
+  opacity: 0.85;
 }
 .brand-logo {
   height: 52px;
@@ -165,15 +161,12 @@ nav a {
     border-color 0.15s,
     color 0.15s;
 }
+/* No scale on hover: a growing link nudged its neighbours and the nav looked
+   like it jumped between pages. The underline alone shows hover. */
 nav a:hover,
 nav a:focus-visible {
   color: #ffffff;
   border-bottom-color: #ffffff;
-  transform: scale(1.08);
-}
-nav a:active {
-  transform: scale(0.94);
-  transition-duration: 0.08s;
 }
 nav a.current {
   color: #ffffff;
@@ -208,16 +201,15 @@ p {
 }
 .lede {
   font-size: 1.15rem;
-  color:(var(--muted));
+  color: var(--ink);
+  max-width: 70ch;
 }
 .sub {
   color: var(--muted);
   font-size: 0.85em;
 }
 .kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--accent);
   margin: 0;
@@ -262,7 +254,7 @@ a:focus-visible {
   transition: transform 0.3s ease;
 }
 .card:hover {
-  transform: translateY(-10px); 
+  transform: translateY(-2px);
 }
 
 .storyboard {
@@ -434,11 +426,9 @@ hr {
 }
 .resources .type {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 .resources .card {
   transition:
@@ -501,7 +491,6 @@ footer {
   );
   background-size: 240% 240%;
   background-attachment: fixed;
-  animation: gradient-flow 32s ease-in-out infinite;
 }
 #pan-heading {
   margin: 8px 0 4px;
@@ -996,6 +985,11 @@ footer {
   align-items:center;
 }
 #panbutton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  max-width: 100%;
   background-color:white;
   color:var(--accent);
   border:0;
@@ -1005,15 +999,132 @@ footer {
   font-family: "Glacial Indifference", Helvetica, Arial, sans-serif;
   font-weight:bold;
   font-size:14pt;
-  letter-spacing: 3px;
-  transform: translateY(0);
-  transition: transform 0.3s ease;
+  letter-spacing: 1px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-#panbutton:hover {
+#panbutton:hover,
+#panbutton:focus-visible {
   cursor:pointer;
-  filter:drop-shadow(0px 0px 12px 2px rgba(0, 0, 0, 0.473));
-  transform: translateY(-10px); 
+  background-color: var(--ink);
+  color: #fff;
 }
+#panbutton:active {
+  transform: scale(0.97);
+}
+/* Data page: findings sub-nav. Sticks under the top of the screen so the long
+   page reads as three findings plus the explorer, not one endless scroll. */
+.subnav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px -60px 0;
+  padding: 12px 60px;
+  background: rgba(255, 251, 248, 0.94);
+  border-bottom: 1px solid var(--line);
+}
+.subnav a {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.subnav a:hover,
+.subnav a:focus-visible,
+.subnav a.is-here {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.subnav span {
+  color: var(--accent);
+  margin-right: 4px;
+}
+.section-head {
+  scroll-margin-top: 72px;
+}
+.card-link {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+/* Phones. The home sections had 200px side padding and fixed heights, so at
+   390 wide the text ran one word per line and the page scrolled sideways. */
+@media (max-width: 760px) {
+  .site-header,
+  header,
+  footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  main {
+    padding: 16px;
+  }
+  .homesection {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+  .subnav {
+    margin: 12px -16px 0;
+    padding: 8px 16px;
+  }
+  .subnav a {
+    font-size: 0.85rem;
+    padding: 4px 8px;
+  }
+  #title {
+    font-size: 2.6rem;
+  }
+  .openingtext {
+    letter-spacing: 1px;
+  }
+  #section0,
+  #section1,
+  #section2,
+  #section3,
+  #section4 {
+    height: auto;
+    min-height: 0;
+    padding: 48px 20px;
+  }
+  #section0 {
+    min-height: 80vh;
+  }
+  #section1 h1,
+  #section3 h1 {
+    font-size: 1.7rem;
+  }
+  #section1 p,
+  #section4 p {
+    font-size: 1.1rem !important;
+  }
+  #section3 {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .columnContent {
+    width: 100%;
+  }
+  .pan-hero {
+    padding: 24px 16px;
+  }
+  .stat {
+    font-size: 2.2rem;
+  }
+  p {
+    font-size: 1rem;
+  }
+  .chart-box.tall {
+    height: 440px;
+  }
+}
+
 #indexmain {
   background-image:url(../images/fire.gif);
   background-size:102%;
