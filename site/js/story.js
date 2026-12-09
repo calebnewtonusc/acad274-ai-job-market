@@ -8,8 +8,8 @@
 // query results (exposure_summary, exposure_observed, field_summary,
 // field_observed, major_summary on ellenjun_aijobs) copied on 12/8.
 //
-// Narration: drop recordings in site/audio/frame1.mp3 to frame7.mp3 and each
-// frame plays its own. Until then the caption under the stage carries the script.
+// Narration: Mikayla's recordings, site/audio/frame1.m4a to frame7.m4a; each
+// frame plays its own, and each frame's dur is at least its recording's length. Until then the caption under the stage carries the script.
 $(function () {
   if (!$("#story").length) return;
 
@@ -165,7 +165,7 @@ $(function () {
   const FRAMES = [
     {
       title: "Title",
-      dur: 5000,
+      dur: 7000,
       caption:
         "AI was predicted to change some jobs more than others. But is it actually being used on them?",
       enter: function () {
@@ -186,7 +186,7 @@ $(function () {
     },
     {
       title: "The prediction",
-      dur: 12000,
+      dur: 16000,
       caption:
         "Here's the prediction. A government-style rating sorts 831 US occupations into four levels of AI exposure, from low to very high. But it's a prediction. It tells us which jobs AI could do, not which ones it's actually doing.",
       enter: function () {
@@ -208,7 +208,7 @@ $(function () {
     },
     {
       title: "The reality",
-      dur: 14000,
+      dur: 17000,
       caption:
         "Now look at the same four levels by how much people actually use AI on those jobs' tasks. Very high exposure jobs score 0.241. One step down, at high, it's 0.060. Real use drops about fourfold.",
       enter: function () {
@@ -325,7 +325,7 @@ $(function () {
     },
     {
       title: "Recent grads",
-      dur: 12000,
+      dur: 16000,
       caption:
         "Recent grads show a gap too. Computer Engineering and Computer Science grads are out of work at 7.8 and 7.0 percent, against 4.2 percent for all majors. That doesn't prove AI caused it, but the rest of our site lets you test that question.",
       enter: function () {
@@ -460,7 +460,7 @@ $(function () {
     },
     {
       title: "End",
-      dur: 6000,
+      dur: 10000,
       caption:
         "The exposure rating predicts which jobs AI could do, but real use doesn't line up with it. Explore the data to see where your field lands.",
       enter: function () {
@@ -504,7 +504,7 @@ $(function () {
 
   const playAudio = function (i) {
     if (audio) audio.pause();
-    audio = new Audio("audio/frame" + (i + 1) + ".mp3");
+    audio = new Audio("audio/frame" + (i + 1) + ".m4a");
     // No file yet, or the browser blocks sound until a click: the caption still
     // carries the script, so say why in the console and keep the timeline going.
     audio.play().catch(function (err) {

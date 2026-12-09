@@ -655,6 +655,17 @@
     detail.style.width = dw.toFixed(0) + "px";
     detail.style.left = x.toFixed(1) + "px";
     detail.style.top = y.toFixed(1) + "px";
+    // Shrink each card's number until it fits its card, whatever the word
+    // ("Moderate", "$117,860") or the card width. Guessed font sizes left
+    // 24 of 831 cards spilling at 1280.
+    detail.querySelectorAll(".job-value, .job-label").forEach(function (text) {
+      text.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(text).fontSize);
+      while (size > 9 && text.scrollWidth > text.clientWidth + 1) {
+        size -= 1;
+        text.style.fontSize = size + "px";
+      }
+    });
   };
 
   const closeJob = function () {
@@ -1157,7 +1168,7 @@
       // 1280). Shrink each label until it fits its own circle.
       let size = parseFloat(node.style.fontSize);
       while (
-        size > 9 &&
+        size > 7 &&
         (node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1)
       ) {
         size -= 1;
