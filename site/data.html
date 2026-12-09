@@ -19,24 +19,19 @@
     <main>
       <h1>Our Findings</h1>
       <p class="lede">
-        Three findings, strongest first. Each one puts two datasets side by side
-        that you won't find together anywhere else: the AI exposure rating for
-        831 US occupations, Anthropic's record of how people actually use AI on
-        those jobs, and how recent grads in 73 majors are doing. Jump to any
-        finding, or skip to the explorer and check your own field.
+        We gathered three unique findings from our data and research: the AI exposure rating for 831 US occupations, Anthropic's record of how people actually use AI on those jobs, and how recent grads in 73 majors are doing. Use the tabs below to jump to any finding, or use the explorer to check your own field.
       </p>
       <nav class="subnav" aria-label="Findings on this page">
-        <a href="#t1"><span>1</span>Prediction vs real use</a>
+        <a href="#t1"><span>1</span>Usage: Prediction vs Actual</a>
         <a href="#t2"><span>2</span>Same rating, different fields</a>
         <a href="#t3"><span>3</span>Recent grads</a>
         <a href="#explore"><span>Try it</span>Explore your field</a>
-        <a href="#method">How we built this</a>
+        <a href="#method">Our Process</a>
       </nav>
       <p class="sub" id="data-status">Loading data...</p>
 
       <!-- ============ TABLE 1 ============ -->
       <section class="section-head" id="t1">
-        <p class="kicker">Finding 1, Table 1</p>
         <h2>
           Real AI use only jumps at the very top of the exposure rating
         </h2>
@@ -45,16 +40,16 @@
         </p>
       </section>
       <!-- TABLE:exposure -->
-<div class="tbl"><table>
-<caption>Table 1. 831 occupations grouped by their AI exposure rating. Same columns as exposure.php.</caption>
-<thead><tr><th scope="col">AI exposure (gov rating)</th><th scope="col">Occupations</th><th scope="col">Employment 2025 (thousands)</th><th scope="col">Avg projected change 2025 to 2035</th><th scope="col">Avg median wage 2025</th><th scope="col">Avg observed AI use (0 to 1)</th></tr></thead>
-<tbody>
-<tr><td>Low</td><td>213</td><td>30,264.7</td><td>+0.2%</td><td>$58,130</td><td>0.001 <span class="sub">(201 jobs)</span></td></tr>
-<tr><td>Moderate</td><td>206</td><td>44,651.3</td><td>+2.8%</td><td>$69,557</td><td>0.008 <span class="sub">(184 jobs)</span></td></tr>
-<tr><td>High</td><td>206</td><td>42,142.0</td><td>+3.4%</td><td>$89,570</td><td>0.060 <span class="sub">(180 jobs)</span></td></tr>
-<tr><td>Very high</td><td>206</td><td>53,209.2</td><td>+2.0%</td><td>$83,285</td><td>0.241 <span class="sub">(190 jobs)</span></td></tr>
-</tbody></table></div>
-<!-- /TABLE:exposure -->
+      <div class="tbl"><table>
+      <caption>Table 1. 831 occupations grouped by their AI exposure rating. Same columns as exposure.php.</caption>
+      <thead><tr><th scope="col">AI exposure (gov rating)</th><th scope="col">Occupations</th><th scope="col">Employment 2025 (thousands)</th><th scope="col">Avg projected change 2025 to 2035</th><th scope="col">Avg median wage 2025</th><th scope="col">Avg observed AI use (0 to 1)</th></tr></thead>
+      <tbody>
+      <tr><td>Low</td><td>213</td><td>30,264.7</td><td>+0.2%</td><td>$58,130</td><td>0.001 <span class="sub">(201 jobs)</span></td></tr>
+      <tr><td>Moderate</td><td>206</td><td>44,651.3</td><td>+2.8%</td><td>$69,557</td><td>0.008 <span class="sub">(184 jobs)</span></td></tr>
+      <tr><td>High</td><td>206</td><td>42,142.0</td><td>+3.4%</td><td>$89,570</td><td>0.060 <span class="sub">(180 jobs)</span></td></tr>
+      <tr><td>Very high</td><td>206</td><td>53,209.2</td><td>+2.0%</td><td>$83,285</td><td>0.241 <span class="sub">(190 jobs)</span></td></tr>
+      </tbody></table></div>
+      <!-- /TABLE:exposure -->
       <div class="charts">
         <div class="card">
           <h3>1a. Average projected change, 2025 to 2035</h3>
@@ -94,8 +89,7 @@
 
       <!-- ============ TABLE 2 ============ -->
       <section class="section-head" id="t2">
-        <p class="kicker">Finding 2, Table 2</p>
-        <h2>Fields with the same rating see very different real use</h2>
+        <h2>Fields with the same exposure rating see very different real use</h2>
         <p>
           Engineering and Architecture has 97.2% of its occupations rated High
           or Very high but an average observed use of 0.038. Tech is rated the
@@ -179,10 +173,9 @@
 
       <!-- ============ TABLE 3 ============ -->
       <section class="section-head" id="t3">
-        <p class="kicker">Finding 3, Table 3</p>
-        <h2>Recent grads in the most exposed tech majors are out of work more often</h2>
+        <h2>Recent grads in some tech majors are out of work more often</h2>
         <p>
-          Recent grads aged 22 to 27. Computer Science (7.0%) and Computer
+          Applies to recent grads aged 22 to 27. Computer Science (7.0%) and Computer
           Engineering (7.8%) sit near the top of the unemployment list, while
           their underemployment is among the lowest.<button type="button" class="cite" data-cite="nyfed"></button><button type="button" class="cite" data-cite="q3"></button> This doesn't prove AI caused
           it. The mapped field column is our own mapping from each major to one
@@ -312,13 +305,10 @@
 
       <!-- ============ FIELD EXPLORER (interactive beta) ============ -->
       <section class="section-head" id="explore">
-        <p class="kicker">Try it</p>
-        <h2>Explore one field: you decide what counts as exposed</h2>
+        <h2>Explore the Fields</h2>
         <p>
-          Pick a field and the page asks our database for every job in it
-          (<code>jobs.php?field=</code>). Then change what counts as exposed to
-          AI, and the headline and bars update. Exposed jobs are orange. Search
-          to find your own job.
+          Pick a field using the dropdownto see every job in it (as contained in our database). Then change what counts as exposed to
+          AI, and the headline and bars update. Exposed jobs are <span style="color:var(--accent);font-weight:bold">orange</span>. Search to find your own job.
         </p>
       </section>
       <div class="card explorer">
@@ -336,19 +326,15 @@
         <p class="sub" id="ex-status"></p>
         <p class="sub" id="ex-empty"></p>
         <div class="chart-box tall"><canvas id="ex-chart" aria-label="Projected change for the biggest jobs in the chosen field"></canvas></div>
-        <p class="sub">Shows the 15 biggest jobs in the field by 2025 employment. Projected change is 2025 to 2035, from Ellen's occupation dataset.</p>
+        <br>
+        <p class="sub">Shows the 15 biggest jobs in the field by 2025 employment. Projected change is 2025 to 2035, from our occupation dataset.</p>
       </div>
 
       <!-- ============ METHOD AND LIMITS ============ -->
       <section class="section-head" id="method">
-        <p class="kicker">How we built this</p>
-        <h2>Where the numbers come from, and what they can't tell you</h2>
+        <h2>Process and limitations</h2>
         <p>
-          Every table and chart on this page is a query on our own MySQL
-          database, <code>ellenjun_aijobs</code> on iyaserver. A php feed runs
-          the query and sends it to the page as JSON, and jQuery builds the
-          table or chart from it. If the server can't be reached, the page uses
-          a saved copy of the same JSON, so nothing breaks.
+          Every table and chart on this page is a query on our own MySQL database. A php feed runs the query and sends it to the page as JSON, and jQuery builds the table or chart from it. If the server can't be reached, the page uses a saved copy of the same JSON, so nothing breaks.
         </p>
       </section>
       <div class="grid method">
@@ -363,14 +349,14 @@
         <div class="card">
           <h3>The views behind each finding</h3>
           <ul class="list">
-            <li>Finding 1: <code>exposure_summary</code> and <code>exposure_observed</code>, grouped by exposure level (<a href="api/exposure.php">exposure.php</a>, <a href="api/observed.php?by=exposure">observed.php</a>).</li>
-            <li>Finding 2: <code>field_summary</code> and <code>field_observed</code>, grouped by job field (<a href="api/fields.php">fields.php</a>).</li>
-            <li>Finding 3: <code>major_summary</code>, which joins each major to its field's exposure share (<a href="api/majors.php">majors.php</a>).</li>
+            <li>Finding 1: <code>exposure_summary</code> and <code>exposure_observed</code>, grouped by exposure level (<a href="api/exposure.php">exposure.php</a> <img src="images/downloadicon.png" width="13px">, <a href="api/observed.php?by=exposure">observed.php</a> <img src="images/downloadicon.png" width="13px">).</li>
+            <li>Finding 2: <code>field_summary</code> and <code>field_observed</code>, grouped by job field (<a href="api/fields.php">fields.php</a> <img src="images/downloadicon.png" width="13px">).</li>
+            <li>Finding 3: <code>major_summary</code>, which joins each major to its field's exposure share (<a href="api/majors.php">majors.php</a> <img src="images/downloadicon.png" width="13px">).</li>
             <li>The explorer and the pan: <code>jobs.php?field=</code>, every job in one field.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>What this can't prove</h3>
+          <h3>Possible Limitations</h3>
           <ul class="list">
             <li>The exposure rating is relative. Its four levels hold 213, 206, 206 and 206 occupations, so Low means low compared to other jobs, not zero.</li>
             <li>Exposure is not job loss. A high rating means AI could do many of a job's tasks. No level is projected to shrink on average.</li>
@@ -384,9 +370,9 @@
     </main>
     <footer>
       ACAD 274, Fall 2026, Group 1: Caleb Newton, Keanna Bantay, Mikayla Wang,
-      Jerry Wu, Ellen Jung. Every source is listed on the <a href="resources.html">Resources</a> page.
+      Jerry Wu, Ellen Jung. See <a href="resources.html">Resources</a> for a full list of sources and data.
       <br>
-      Disclosure: AI was used to assist in the organization and creation of this website. However, the data and code have been reviewed and revised by humans.
+      Disclosure: AI was used to assist in the organization and creation of this website and its data. However, the data and code itself have been reviewed and revised by humans.
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
