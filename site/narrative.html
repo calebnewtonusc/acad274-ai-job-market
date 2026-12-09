@@ -17,12 +17,9 @@
       </nav>
     </header>
     <main>
-      <h1>The walkthrough</h1>
+      <h1>Walkthrough</h1>
       <p class="lede">
-        Our argument in seven frames and about 80 seconds: what the AI exposure
-        rating predicts, what real use shows, and where that leaves recent grads.
-        It plays on its own. Back, Pause and Next are under the stage, and the
-        arrow keys work too.
+        Use the arrow keys or the buttons below to navigate.
       </p>
 
       <section class="story" id="story" aria-label="Scripted walkthrough">
@@ -43,10 +40,9 @@
 
       <section class="section-head">
         <p class="kicker">How we planned it</p>
-        <h2>The storyboard behind the walkthrough</h2>
+        <h2>The Storyboard</h2>
         <p>
-          Each frame above follows this plan: what's on screen, the text, the
-          animation and the interaction.
+          Each portion of the walkthrough above follows the plan we created.
           <a class="ui-press" href="https://docs.google.com/document/d/17poJwDXXgr6mnzvVpZAdVCwFtmQlQpB2uF5MPA_Ufp8/edit" target="_blank">Open the storyboard doc</a>
           for the hand-drawn sketches.
         </p>
@@ -54,15 +50,16 @@
 
       <section class="section-head">
         <p class="kicker">The scenario</p>
-        <h2>Who it's for and how it runs</h2>
+        <h2>Target Audience & Functionality</h2>
       </section>
       <ul class="list">
-        <li><strong>Who:</strong> a USC student picking a major or a first job, opening the site for the first time.</li>
-        <li><strong>Start:</strong> a Start button at the top of this page. Back, Pause and Next sit on every frame, so nobody is stuck waiting.</li>
-        <li><strong>What they leave with:</strong> the claim in one sentence, and the field explorer open on their own field.</li>
-        <li><strong>How it's built:</strong> jQuery <code>animate()</code>, <code>fadeIn</code>, <code>delay</code> and chained <code>setTimeout</code> (Weeks 8 and 15), with Chart.js <code>update()</code> for chart changes. Every number comes from the same php feeds as the <a href="data.html">Data</a> page.</li>
+        <li><strong>Who:</strong> a college student picking a major or a first job, opening the site for the first time.</li>
+        <li><strong>Start:</strong> a Start button at the top of this page, along with static Back, Pause and Next buttons at the bottom of the tutorial for users to move at their own pace.</li>
+        <li><strong>What they take away:</strong> the claim in one sentence, and deeper awareness about their own field from the field explorer.</li>
+        <li><strong>How it's built:</strong> jQuery <code>animate()</code>, <code>fadeIn</code>, <code>delay</code> and chained <code>setTimeout</code>, with Chart.js <code>update()</code> for chart changes. Every number comes from the same php feeds as the <a href="data.html">Data</a> page.</li>
       </ul>
 
+      <!--
       <section class="section-head">
         <p class="kicker">The sequence</p>
         <h2>Seven frames, about 80 seconds</h2>
@@ -153,15 +150,16 @@
           <p class="sub">Data: Same numbers as Frames 3 to 5.</p>
         </article>
       </div>
+      -->
 
       <section class="section-head" id="interactive">
-        <p class="kicker">From our M3 sketches</p>
-        <h2>Interactive ideas, and what became of them</h2>
+        <p class="kicker">Behind-the-scenes</p>
+        <h2>Original Interactive Ideas</h2>
         <p>
           Picking a field, drilling from a field into its jobs and choosing what
           counts as exposed became the field explorer and chart 2c on the
           <a href="data.html">Data</a> page and the frying pan on Home. The
-          weighting toggle and the education filters didn't make the final build.
+          weighting toggle and education/experience filters didn't make the final build.
         </p>
       </section>
       <div class="grid">
@@ -169,18 +167,15 @@
           <h3>Pick your field or major</h3>
           <p>
             A dropdown or search box that highlights one field across all nine
-            charts and shows its row from Tables 2 and 3. Reviewers asked for
-            this at M1. Reads <code>fields.php</code> and
-            <code>jobs.php?field=</code>.
+            charts and shows its row from Tables 2 and 3.
           </p>
           <img src="images/crisp1.jpeg" alt="Sketch of picking a field or major" class="storyboard">
         </div>
         <div class="card">
-          <h3>Drill down from field to job</h3>
+          <h3>Narrow down from field to job</h3>
           <p>
             Click a bubble in 2c to load that field's occupations into a scatter
-            of observed use against projected change. Reads
-            <code>jobs.php?field=</code>.
+            of observed use against projected change. 
           </p>
           <img src="images/crisp2.jpeg" alt="Sketch of drilling from a field into its jobs" class="storyboard">
         </div>
@@ -205,8 +200,7 @@
           <h3>Education and experience filters</h3>
           <p>
             Checkboxes for required education and work experience that filter
-            every chart. Tests whether entry jobs are the exposed ones. Reads
-            <code>experience.php</code>.
+            every chart; tests whether entry jobs are the exposed ones.
           </p>
           <img src="images/Frame 2.png" alt="Storyboard frame for education and experience filters" class="storyboard">
         </div>
