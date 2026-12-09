@@ -1152,6 +1152,17 @@
         showJob(job);
       });
       bubbleCanvas.appendChild(node);
+      // A 14px floor let two-word names like "Nurse practitioners" spill out
+      // of small circles, and overflow: hidden cut them off (72 bubbles at
+      // 1280). Shrink each label until it fits its own circle.
+      let size = parseFloat(node.style.fontSize);
+      while (
+        size > 9 &&
+        (node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1)
+      ) {
+        size -= 1;
+        node.style.fontSize = size + "px";
+      }
     });
     const wall = clipPts.length ? buildMask(width, height, 1) : mask;
     startFloat(circles, wall, bounds);

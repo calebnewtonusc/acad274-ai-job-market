@@ -1629,3 +1629,25 @@ td,
 .ex-headline {
   font-variant-numeric: tabular-nums;
 }
+
+/* Job card numbers sized to their own card, not the window: at 1280 wide a
+   narrow pan piece made the cards ~150px and "253,100" and "0.367" spilled
+   out of them. cqi is a percent of the card width. */
+.job-stat {
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.job-value {
+  font-size: clamp(0.9rem, 14cqi, 2.15rem);
+}
+.job-label {
+  overflow-wrap: anywhere;
+}
+
+/* A job open on a laptop could put All jobs outside the piece's outline,
+   where the clip made it unclickable (General and operations managers).
+   An open job uses the whole stage at every width, like on a phone. */
+.bubble-layer.is-job {
+  clip-path: none !important;
+}
