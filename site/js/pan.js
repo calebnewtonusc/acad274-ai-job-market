@@ -623,13 +623,17 @@
 
   // Keep the stat cards inside the piece. The lower row is wider, so size
   // from the narrow part of the silhouette instead of the bounding box.
+  // Never narrower than 340: at 260 a thin piece (Engineering & Architecture)
+  // squeezed three cards into one row and split "Predicted" mid-word. At 340
+  // the cards go two to a row (style.css) and may poke past a thin piece,
+  // which is fine since an open job no longer clips to the piece.
   const placeDetail = function () {
     if (detail.hidden || !clipPts.length) return;
     const bounds = shapeBounds();
     const back = document.getElementById("pan-back");
     const belowBack =
       (parseFloat(back.style.top) || bounds.minY) + (back.offsetHeight || 36) + 12;
-    let dw = Math.min(560, Math.max(260, bounds.maxX - bounds.minX - 80));
+    let dw = Math.min(560, Math.max(340, bounds.maxX - bounds.minX - 80));
     let x = bounds.cx - dw / 2;
     let y = belowBack;
     for (let attempt = 0; attempt < 8; attempt++) {
@@ -638,7 +642,7 @@
       y = Math.max(belowBack, Math.min(bounds.cy - dh / 2, bounds.maxY - dh - 18));
       const lower = spanAt(y + dh - 18) || spanAt(y + dh * 0.72);
       const room = lower ? lower.right - lower.left - 36 : dw;
-      if (room > 200 && room < dw - 8) {
+      if (room > 340 && room < dw - 8) {
         dw = room;
         continue;
       }
@@ -649,10 +653,16 @@
         pointIn(x + dw - pad, y + pad, clipPts) &&
         pointIn(x + pad, y + dh - pad, clipPts) &&
         pointIn(x + dw - pad, y + dh - pad, clipPts);
-      if (inside || dw <= 260) break;
-      dw = Math.max(260, dw - 36);
+      if (inside || dw <= 340) break;
+      dw = Math.max(340, dw - 36);
     }
     detail.style.width = dw.toFixed(0) + "px";
+    // The open stage clips (overflow: hidden), so a panel placed low on a
+    // short piece lost the bottom of Median Wage at 1024 wide. Lift it until
+    // it fits above the stage's bottom edge.
+    const stageH = detail.offsetParent ? detail.offsetParent.clientHeight : 0;
+    const lowest = stageH - detail.offsetHeight - 12;
+    if (stageH && y > lowest) y = Math.max(8, lowest);
     detail.style.left = x.toFixed(1) + "px";
     detail.style.top = y.toFixed(1) + "px";
     // Shrink each card's number until it fits its card, whatever the word
