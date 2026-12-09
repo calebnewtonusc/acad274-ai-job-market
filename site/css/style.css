@@ -1603,8 +1603,10 @@ footer {
    outline to draw in (about 300px tall at 390 wide), so its numbers were
    cut off and the All jobs button could not be tapped. On a narrow screen
    the open job gets the whole stage instead: no piece outline, a taller
-   stage, and the detail laid out as a normal block under All categories. */
-@media (max-width: 760px) {
+   stage, and the detail laid out as a normal block under All categories.
+   Tablets (768) get it too: their stage was short enough that the cards
+   either hung below the clipped stage or covered All categories. */
+@media (max-width: 900px) {
   .pan-stage:has(.bubble-layer.is-job) {
     min-height: 620px;
   }
@@ -1660,4 +1662,37 @@ td,
 /* Numbers stay on one line so pan.js can shrink them to fit their card. */
 .job-value {
   white-space: nowrap;
+}
+
+/* Job cards on a narrow pan piece: labels were breaking mid-word
+   ("Predicte / d") because three cards shared a row too thin for them.
+   The job panel measures itself and drops to two cards a row when it is
+   narrow, and a label never splits inside a word. */
+.bubble-detail {
+  container-type: inline-size;
+}
+.job-label {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+@container (max-width: 520px) {
+  .job-board {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .job-stat,
+  .job-stat.wide {
+    grid-column: span 1;
+  }
+  .job-stat:last-child {
+    grid-column: span 2;
+  }
+}
+@container (max-width: 260px) {
+  .job-board {
+    grid-template-columns: 1fr;
+  }
+  .job-stat:last-child {
+    grid-column: span 1;
+  }
 }
