@@ -88,4 +88,18 @@ $(function () {
   });
 
   show(location.hash.slice(1), false);
+
+  // Opening a link like data.html#t3 makes the browser jump to where Finding 3
+  // sat before the tabs hid the rest, so the reader landed halfway down it.
+  // Go to the top of the tab now, and again once everything has loaded.
+  if (ids.indexOf(location.hash.slice(1)) !== -1) {
+    const toTop = function () {
+      const $anchor = $("#data-status").length ? $("#data-status") : $nav;
+      window.scrollTo(0, $anchor.offset().top - $nav.outerHeight() - 16);
+    };
+    toTop();
+    $(window).one("load", function () {
+      setTimeout(toTop, 0);
+    });
+  }
 });
